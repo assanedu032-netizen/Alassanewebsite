@@ -2,61 +2,81 @@
 
 Site vitrine + blog (français) pour vendre le livre **« Les Secrets de la Détente
 Verticale »** et convertir vers **Athletik Hub**. Construit en **Astro + Tailwind**,
-déployable sur **Netlify**.
+hébergé sur **Netlify** : https://alassanecoaching.com
 
 > La source de vérité du projet est [`CLAUDE.md`](./CLAUDE.md) (stack, identité,
 > prix, programmes, règles de contenu). En cas de doute, il prime.
+> Organisation du travail : [`AGENTS.md`](./AGENTS.md) · contexte : [`PROJECT_CONTEXT.md`](./PROJECT_CONTEXT.md)
+> · avancement : [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) · historique : [`PROJECT_LOG.md`](./PROJECT_LOG.md).
 
 ## Stack
 
 - **Astro 5** (SSG) — pages `.astro`, blog en content collections Markdown
 - **Tailwind CSS v4** (via `@tailwindcss/vite`) — couleurs/polices en variables (`src/styles/global.css`)
-- **React** (îlots Astro) — uniquement le popup quiz Athletik Hub
-- **Netlify** — hébergement + Netlify Forms (contact + newsletter)
+- **React 19** (îlots Astro) — uniquement le popup quiz Athletik Hub
+- **Netlify** — hébergement, déploiement automatique, Netlify Forms (4 formulaires)
 
 ## Démarrage
+
+Node 22 (voir `netlify.toml`).
 
 ```bash
 npm install
 npm run dev      # serveur de dev sur http://localhost:4321
 npm run build    # build de production dans /dist
 npm run preview  # prévisualise le build
+npx astro check  # vérification des types
 ```
 
 ## Structure
 
 ```
 src/
-├── assets/            # photos réelles d'Alassane (optimisées en WebP au build)
+├── assets/            # photos et mockups (optimisés en WebP au build)
 ├── components/        # Navbar, Footer, Newsletter, VideoEmbed, quiz/QuizPopup.tsx
-├── config/site.ts     # liens, réseaux, prix, 6 programmes (source unique)
-├── content/blog/      # articles Markdown (vide = blog « en construction »)
-├── content.config.ts  # schéma de la collection blog
+├── config/site.ts     # liens, réseaux, prix, lien Amazon, 6 programmes (source unique)
+├── content/blog/      # articles Markdown (6 publiés)
+├── content.config.ts  # schéma de la collection blog (catégories autorisées)
 ├── layouts/           # BaseLayout (SEO/OG/JSON-LD réutilisable)
-├── pages/             # /, /livre, /a-propos, /contact, /blog, /blog/[slug], /mentions-legales
-└── styles/global.css  # @theme : navy #1B2A4A, or #C5A44E, crème #F5F3EE
+├── pages/             # voir tableau ci-dessous
+└── styles/global.css  # @theme : navy #1B2A4A, or #C5A44E, crème #F5F3EE, Oswald + Inter
+public/                # favicon, images de partage (OG), robots.txt
 ```
 
 ## Pages
 
 | URL | Rôle |
 | --- | --- |
-| `/` | Accueil — hook, valeur, système, histoire, newsletter |
-| `/livre` | Page de vente principale (BEFORE/AFTER/BRIDGE) |
+| `/` | Accueil — hook, problème, méthode, histoire, livre, Athletik Hub, vidéo, newsletter |
+| `/livre` | Page de vente principale → achat Amazon |
+| `/application` | Athletik Hub, l'application incluse avec le livre |
 | `/a-propos` | Storytelling & crédibilité |
+| `/bilan` | Réservation d'un bilan athlétique gratuit |
 | `/contact` | Formulaire Netlify + FAQ + réseaux |
-| `/blog` | **En construction** (structure technique prête) |
-| `/blog/[slug]` | Template d'article (généré quand un `.md` non-draft existe) |
+| `/blog` | Liste des articles publiés |
+| `/blog/[slug]` | Article (généré depuis `src/content/blog/`) |
+| `/mentions-legales` | Mentions légales (à compléter) |
+
+## Ajouter un article de blog
+
+1. Créer un fichier `.md` dans `src/content/blog/` avec le front-matter : `title`,
+   `description`, `date`, `category`, `readingTime` (facultatif), `draft` (facultatif).
+2. `category` doit être l'une de : `Entraînement`, `Nutrition`, `Science`, `Mindset`,
+   `Témoignages`. Toute autre valeur fait **échouer le build** (et donc le déploiement).
+3. Lancer `npm run build` avant de pousser.
+
+## Formulaires (Netlify Forms)
+
+`contact`, `bilan`, `newsletter`, `quiz-lead` — tous avec honeypot anti-spam. Netlify les
+détecte au build (`data-netlify="true"`).
 
 ## À compléter (TODO)
 
-- Liens **Amazon KDP** (Kindle / Papier) → `src/config/site.ts` (boutons en « Bientôt disponible »)
-- Liens **YouTube** / **TikTok** et **email pro** → `src/config/site.ts`
-- Intégration **Brevo/Mailchimp** pour la newsletter (capture Netlify Forms en attendant)
-- **Liens YouTube** des vidéos → composant `VideoEmbed` (placeholder propre en attendant)
-- Domaine final → `site` dans `astro.config.mjs`, `robots.txt`, mentions légales
+Voir [`PROJECT_STATUS.md`](./PROJECT_STATUS.md) pour la liste à jour (décisions en attente
+d'Alassane, liens YouTube/TikTok, email pro, mentions légales, intégration newsletter).
 
 ## Déploiement Netlify
 
-Le fichier [`netlify.toml`](./netlify.toml) configure le build (`npm run build` → `dist`).
-Netlify détecte automatiquement les formulaires (`data-netlify="true"` + honeypot anti-spam).
+Le fichier [`netlify.toml`](./netlify.toml) configure le build (`npm run build` → `dist`),
+les en-têtes de sécurité et le cache des assets. Un build en échec n'est pas publié : le site
+reste alors sur le dernier déploiement réussi.

@@ -3,6 +3,11 @@
 > Ce fichier est la **source de vérité** du projet. En cas de doute, il prime sur tout
 > autre fichier. Toute décision listée ici est **figée** : ne pas la remettre en question
 > ni l'inventer autrement.
+>
+> **Mise à jour du 2 décembre 2026 (mission 02)** : police, tarifs, pages, blog et boutons
+> d'achat alignés sur le site réel (valeurs confirmées par l'audit de la mission 01).
+> Le fond (offre, chiffres clés, textes) n'a pas été modifié. Les points en attente de
+> décision d'Alassane sont listés dans `PROJECT_STATUS.md`.
 
 ---
 
@@ -33,20 +38,23 @@ réutilisable, **Lighthouse 90+** visé sur toutes les catégories. Pas de code 
 
 ---
 
-## 3. Arborescence (5 pages + blog dynamique)
+## 3. Arborescence (8 pages + 6 articles de blog)
 
 | Page | URL | Objectif |
 | --- | --- | --- |
-| Accueil | `/` | Hook, histoire, livre, Athletik Hub, CTA vers /livre + popup quiz |
-| Le Livre | `/livre` | **Page de vente principale** → achat Amazon KDP |
+| Accueil | `/` | Hook, problème, méthode, histoire, livre, Athletik Hub, vidéo, newsletter + popup quiz |
+| Le Livre | `/livre` | **Page de vente principale** → achat Amazon |
+| Athletik Hub | `/application` | Présenter l'application incluse avec le livre |
 | À propos | `/a-propos` | Storytelling, crédibilité, confiance |
-| Blog | `/blog` | **EN CONSTRUCTION** côté public (voir §7) |
+| Réserver un bilan | `/bilan` | Formulaire de bilan athlétique gratuit (Netlify Forms) |
+| Blog | `/blog` | Liste des articles publiés (6) |
+| Article | `/blog/[slug]` | Template dynamique, généré depuis `src/content/blog/` |
 | Contact | `/contact` | Formulaire Netlify + réseaux + FAQ |
-| Article | `/blog/[slug]` | Template dynamique (préparé, non publié) |
+| Mentions légales | `/mentions-legales` | Obligations légales (à compléter par Alassane) |
 
-Composants globaux : **Navbar** (logo gauche, menu, icônes Instagram/YouTube, CTA or
-« Acheter le livre », hamburger mobile) et **Footer** (logo + baseline, liens, réseaux,
-newsletter, mentions légales, © 2026).
+Composants globaux : **Navbar** (logo gauche, 7 liens, icône Instagram — YouTube dès que le
+lien existe —, CTA or « Acheter le livre », hamburger mobile) et **Footer** (logo + baseline,
+navigation, liens livre, réseaux, newsletter, mentions légales, © 2026).
 
 ---
 
@@ -57,11 +65,12 @@ newsletter, mentions légales, © 2026).
 | Couleur primaire | **Navy `#1B2A4A`** — fonds sombres, titres, navbar |
 | Couleur secondaire | **Or `#C5A44E`** — accents, CTA, liens |
 | Fond clair | Blanc `#FFFFFF` / Crème `#F5F3EE` (alternance de sections) |
-| Police titres | **Georgia** (serif) — H1/H2/H3 |
+| Police titres | **Oswald** (condensée) — H1/H2 en majuscules italiques, H3/H4 en casse normale |
 | Police corps | **Inter** (sans-serif) — paragraphes, boutons |
 
-> Note typo : si tu veux aligner le site sur la couverture du livre et les apps, les titres
-> peuvent passer en **Bebas Neue**. Par défaut on reste sur Georgia (cahier des charges).
+> Note typo : la spec initiale prévoyait Georgia. Les titres sont passés à Oswald à la
+> demande d'Alassane (style « broadcast sportif », proche de la couverture du livre).
+> Oswald n'existe pas en italique : le navigateur simule l'oblique.
 
 Définir ces couleurs/polices en variables Tailwind/CSS dès le départ — ne JAMAIS coder une
 couleur de marque en dur dans un composant.
@@ -72,9 +81,11 @@ couleur de marque en dur dans un composant.
 
 - **Titre :** Les Secrets de la Détente Verticale
 - **Format :** 378 pages · 4 parties · 6 programmes · 1 application incluse
-- **Prix :** Kindle **39 €** · Papier **69 €** (Athletik Hub inclus dans les deux)
-- **Boutons d'achat :** mode **« Bientôt disponible / Précommande »** tant que les liens
-  Amazon ne sont pas fournis. Utiliser un placeholder de lien (`#` + commentaire `<!-- TODO: lien Amazon KDP -->`).
+- **Prix :** Kindle **9,69 €** · Papier **35,95 €** (Athletik Hub inclus dans les deux)
+  — source unique : `src/config/site.ts` (`BOOK`).
+- **Boutons d'achat :** liens Amazon actifs (plus de mode « Bientôt disponible »). Un seul
+  lien (`https://amzn.eu/d/092iFpv4`) sert pour les deux formats ; sa confirmation par
+  Alassane est en attente (voir `PROJECT_STATUS.md`).
 
 ### Les 4 parties du livre
 1. **Science du saut** — les 8 lois de la détente, anatomie/biomécanique/physiologie, triple extension, pliométrie, force/puissance/mobilité, nutrition/récupération/blessures.
@@ -97,13 +108,13 @@ couleur de marque en dur dans un composant.
 
 ## 7. Règles de contenu (IMPORTANT)
 
-- **Blog : EN CONSTRUCTION.** Côté public, la page `/blog` affiche un titre + message
-  « les articles arrivent bientôt ». **Aucun faux article visible.** Préparer en revanche
-  la structure technique (content collection Markdown, template `/blog/[slug]`,
-  catégories) prête à recevoir les vrais articles plus tard.
-- **Vidéos : pas encore prêtes.** Créer un **composant vidéo réutilisable** avec des
-  emplacements propres et un commentaire `<!-- TODO: lien YouTube -->`. **Aucune vidéo
-  fictive affichée.** Ne pas bloquer le dev à cause des vidéos.
+- **Blog : 6 articles publiés** (content collection Markdown dans `src/content/blog/`,
+  template `/blog/[slug]`). Catégories autorisées par le schéma (`src/content.config.ts`) :
+  Entraînement, Nutrition, Science, Mindset, Témoignages. Une catégorie hors de cette liste
+  fait échouer le build. Pas d'article fictif : seuls de vrais articles sont publiés.
+- **Vidéos :** composant réutilisable `VideoEmbed` (placeholder propre si aucun ID YouTube).
+  Une vidéo de présentation (ID `i2_HPT3Catc`) est intégrée sur l'accueil et sur `/bilan`
+  (confirmation de l'origine par Alassane en attente). **Aucune vidéo fictive affichée.**
 - **Pas de fausses preuves ni faux témoignages.** Les chiffres ci-dessous sont les vraies
   données d'Alassane et peuvent être utilisés :
   - 56 cm → 88 cm (progression personnelle sur 4 ans)
@@ -157,7 +168,8 @@ Le copy final, page par page, est fourni dans le prompt principal (`PROMPT-CLAUD
 
 - Meta `title` + `description` uniques par page · Open Graph + Twitter Card
 - Sitemap XML auto (intégration Astro) · images **WebP** + lazy loading
-- Schema.org : `Book` (page livre), `Person` (à propos), `BlogPosting` (articles)
+- Schema.org : `WebSite` + `Organization` (accueil), `Book` + `FAQPage` (livre),
+  `SoftwareApplication` (application), `Person` (à propos), `BlogPosting` (articles)
 
 ---
 
@@ -168,3 +180,4 @@ Le copy final, page par page, est fourni dans le prompt principal (`PROMPT-CLAUD
 - Email pro : `<!-- TODO: email pro -->`
 - Formulaire : Netlify Forms · champs Prénom, Email, Sujet (Commande / Athletik Hub /
   Programme / Autre), Message · message de confirmation après envoi.
+- Quatre formulaires Netlify au total : `contact`, `bilan`, `newsletter`, `quiz-lead`.
