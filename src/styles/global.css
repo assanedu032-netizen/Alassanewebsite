@@ -13,6 +13,9 @@
   --color-gold: #c5a44e;
   --color-gold-light: #d6bb73;
   --color-gold-dark: #a98a3c;
+  /* Or « encre » : petit texte doré sur fond clair (≥ 4,5:1 sur blanc et crème).
+     Le jaune de marque #C5A44E reste réservé aux fonds sombres et aux boutons. */
+  --color-gold-ink: #836820;
   --color-cream: #f5f3ee;
 
   --font-heading: 'Oswald', 'Arial Narrow', sans-serif;
@@ -79,8 +82,19 @@
     @apply mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8;
   }
 
+  /* Étiquette de section : or encre sur fond clair, or de marque sur fond sombre. */
   .eyebrow {
-    @apply mb-3 inline-block text-sm font-semibold uppercase tracking-[0.18em] text-gold;
+    @apply mb-3 inline-block text-sm font-semibold uppercase tracking-[0.18em] text-gold-ink;
+  }
+
+  .bg-navy .eyebrow,
+  .bg-navy-dark .eyebrow {
+    color: var(--color-gold);
+  }
+
+  /* Hero (dégradé clair → sombre) : or plus clair pour rester ≥ 4,5:1 sur la zone la plus claire. */
+  .from-navy-light .eyebrow {
+    color: var(--color-gold-light);
   }
 
   .display-hero {

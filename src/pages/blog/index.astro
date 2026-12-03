@@ -36,7 +36,7 @@ const hasPosts = posts.length > 0;
         Athletik Hub te donnent le système complet.
       </blockquote>
       <p class="mt-4">
-        <a href="/livre" class="text-sm font-semibold text-gold-dark underline">Découvrir le livre →</a>
+        <a href="/livre" class="text-sm font-semibold text-gold-ink underline">Découvrir le livre →</a>
       </p>
     </div>
   </section>
@@ -61,14 +61,14 @@ const hasPosts = posts.length > 0;
                   </a>
                 )}
                 <div class="flex flex-1 flex-col p-7">
-                  <div class="flex items-center gap-3 text-xs text-navy/55">
-                    <span class="font-semibold uppercase tracking-wide text-gold">
+                  <div class="flex items-center gap-3 text-xs text-navy/70">
+                    <span class="font-semibold uppercase tracking-wide text-gold-ink">
                       {post.data.category}
                     </span>
                     {post.data.readingTime && <span>· {post.data.readingTime}</span>}
                   </div>
                   <h2 class="mt-3 text-lg font-bold text-navy">
-                    <a href={`/blog/${post.id}`} class="transition-colors duration-200 hover:text-gold-dark">
+                    <a href={`/blog/${post.id}`} class="transition-colors duration-200 hover:text-gold-ink">
                       {post.data.title}
                     </a>
                   </h2>
@@ -77,7 +77,7 @@ const hasPosts = posts.length > 0;
                   </p>
                   <a
                     href={`/blog/${post.id}`}
-                    class="mt-5 inline-block text-sm font-semibold text-gold-dark"
+                    class="mt-5 inline-block text-sm font-semibold text-gold-ink"
                   >
                     Lire l'article →
                   </a>
