@@ -78,4 +78,11 @@
 - **Zones tactiles** : agrandies par padding et marge négative, sans déplacer le contenu.
   282 + 14 + 6 cibles sous 44 px → 0. Icône Instagram unifiée (un composant, un dessin).
 - **Non touché, volontairement** : titre Contact mobile, images d'Alassane non utilisées, contenu.
-- Travail **non poussé** ni fusionné : en attente d'une autorisation.
+- Dossier de validation visuelle Avant/Après (19 comparaisons, vraies polices Oswald/Inter).
+  Mesure avec vraies polices : le titre Contact mobile ne déborde pas (artefact des polices de
+  secours) ; plus aucun débordement sur 50 combinaisons.
+- **Décision (Dola, sur délégation d'Alassane)** : validation de la teinte bronze `#836820`, de la
+  page 404 avec son texte actuel, des contrastes, zones tactiles, SEO et nettoyage.
+- Branche poussée, **PR #8 ouverte vers `main`** (sur instruction de Dola). Fusion volontairement
+  différée : attendre que le domaine soit accessible et que le déploiement de la mission 02 soit
+  confirmé en ligne.

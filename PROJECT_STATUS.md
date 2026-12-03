@@ -10,11 +10,11 @@
 | 00 | Prise de connaissance de l'organisation | TERMINÉ | Règlement lu, aucune modification. |
 | 01 | Audit complet du site existant (fond + forme) | TERMINÉ | Rapport remis à Dola. Notes de Claude : exhaustivité 7, fiabilité 8, clarté 8 (sous le seuil de 9, limites expliquées). |
 | 02 | Corrections urgentes et mise à jour de la documentation | ATTENTE ALASSANE | Fusionnée dans `main` (PR #7, commit `255bf49`, 2 décembre). `main` compile (vérifié). Reste à confirmer par Alassane : déploiement Netlify « Published » et article « résistance mentale » visible en ligne. |
-| 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | VALIDATION | Fait et testé sur la branche de travail, **non fusionné** (aucune PR sans autorisation). Voir ci-dessous. |
+| 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | ATTENTE ALASSANE | Fait, testé, **validé par Dola** (sur délégation d'Alassane) après revue visuelle Avant/Après. **PR #8 ouverte, non fusionnée** : fusion quand le domaine est accessible et que le déploiement de la mission 02 est confirmé. Voir ci-dessous. |
 
 ### Mission 03 — Demandé / Réalisé / Testé / Validé
 
-Branche de travail : `claude/alassane-coaching-astro-K52VA`, repartie de `main` (5 commits, **local**, non poussé).
+Branche de travail : `claude/alassane-coaching-astro-K52VA`, repartie de `main` (6 commits, poussée). Pull request : https://github.com/assanedu032-netizen/Alassanewebsite/pull/8 (ouverte, **non fusionnée**).
 
 | Élément demandé | Réalisé | Testé | Validé |
 | --- | --- | --- | --- |
@@ -32,7 +32,9 @@ Limites de test : Chromium uniquement (Firefox et Safari non testés) ; polices 
 pendant les mesures (polices de secours) ; site en ligne non vérifiable depuis l'environnement ; Lighthouse
 non exécuté.
 
-**À valider par Dola / Alassane (forme, mais visible) :**
+**Validé par Dola (délégation d'Alassane) :** teinte bronze, page 404 avec son texte actuel, contrastes, zones tactiles, SEO, nettoyage. Dossier de comparaison Avant/Après remis (19 images).
+
+**Changements visibles concernés :**
 - L'or des étiquettes de section, des petits liens et des prix devient plus **bronze** sur fond clair
   (`#836820` / `#A98A3C` au lieu de `#C5A44E`) pour respecter les contrastes. L'or de marque reste sur
   fonds sombres et boutons.
