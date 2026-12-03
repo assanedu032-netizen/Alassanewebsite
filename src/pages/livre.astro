@@ -7,6 +7,9 @@ import livreCover from '../assets/livre-cover.jpg';
 import effortDay from '../assets/effort-day.jpg';
 import appMockup from '../assets/app-mockup.jpg';
 
+// « 9,69 € » -> « 9.69 » (format attendu par schema.org), depuis la config unique.
+const toSchemaPrice = (price: string) => price.replace(/[^\d,]/g, '').replace(',', '.');
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Book',
@@ -23,7 +26,7 @@ const schema = {
     {
       '@type': 'Offer',
       name: 'Édition Kindle',
-      price: '9.69',
+      price: toSchemaPrice(BOOK.priceKindle),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       url: BOOK.amazon,
@@ -31,7 +34,7 @@ const schema = {
     {
       '@type': 'Offer',
       name: 'Édition Papier',
-      price: '35.95',
+      price: toSchemaPrice(BOOK.pricePaper),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       url: BOOK.amazon,
