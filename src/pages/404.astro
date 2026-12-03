@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page introuvable — Alassane Coaching"
+  description="Cette page n'existe pas ou a changé d'adresse. Retourne à l'accueil, découvre le livre ou lis le blog."
+  appendBrand={false}
+  showQuiz={false}
+  noindex
+>
+  <section class="bg-navy section-padding text-white">
+    <div class="container-site max-w-3xl text-center">
+      <p class="eyebrow">Erreur 404</p>
+      <h1 class="display-section">Cette page n'existe pas.</h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg text-cream/85">
+        Le lien est peut-être erroné, ou la page a changé d'adresse. Reprends ton chemin
+        depuis l'un de ces liens.
+      </p>
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/" class="btn-gold">Retour à l'accueil</a>
+        <a href="/livre" class="btn-outline">Découvrir le livre</a>
+        <a href="/blog" class="btn-outline">Lire le blog</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

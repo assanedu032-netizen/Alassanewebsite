@@ -16,6 +16,8 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
   /** Si false, le `<title>` est utilisé tel quel (sans « · Alassane Coaching »). */
   appendBrand?: boolean;
+  /** Page à ne pas indexer (ex. 404) : robots noindex, ni canonical ni og:url. */
+  noindex?: boolean;
 }
 
 const {
@@ -25,6 +27,7 @@ const {
   showQuiz = true,
   schema,
   appendBrand = true,
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
@@ -44,15 +47,15 @@ const fullTitle =
     <!-- SEO de base -->
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow" />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content={SITE.locale} />
 
