@@ -137,7 +137,7 @@ const faq = [
                 <p class="font-semibold text-navy">{item.q}</p>
                 <p class="mt-2 text-sm text-navy/70">{item.a}</p>
                 {item.q.includes('bilan') && (
-                  <a href="/bilan" class="mt-2 inline-block text-sm font-semibold text-gold-ink underline">
+                  <a href="/bilan" class="-mb-3 -mt-1 inline-block py-3 text-sm font-semibold text-gold-ink underline">
                     Réserver un bilan →
                   </a>
                 )}
@@ -148,16 +148,16 @@ const faq = [
 
         <h2 class="mt-10 font-[var(--font-heading)] text-xl font-bold text-navy">Retrouve-moi aussi ici</h2>
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" class="rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
+          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
             Instagram @alassanecoaching
           </a>
           {SOCIALS.youtube !== '#' && (
-            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" class="rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
+            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
               YouTube
             </a>
           )}
           {SOCIALS.tiktok !== '#' && (
-            <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" class="rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
+            <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
               TikTok
             </a>
           )}

@@ -253,7 +253,7 @@ export default function QuizPopup() {
             type="button"
             onClick={dismiss}
             aria-label="Fermer le quiz"
-            className="absolute right-4 top-4 text-cream/70 transition-colors hover:text-gold"
+            className="absolute right-1 top-1 p-3 text-cream/70 transition-colors hover:text-gold"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -324,7 +324,7 @@ export default function QuizPopup() {
               <button
                 type="button"
                 onClick={() => setResult(pendingResult)}
-                className="mt-3 block w-full text-xs text-navy/70 transition-colors hover:text-navy"
+                className="-mb-3.5 -mt-0.5 block w-full py-3.5 text-xs text-navy/70 transition-colors hover:text-navy"
               >
                 Voir sans laisser d'email
               </button>
@@ -364,7 +364,7 @@ export default function QuizPopup() {
                 <button
                   type="button"
                   onClick={() => setStep(step - 1)}
-                  className="mt-4 text-sm text-navy/70 transition-colors hover:text-navy"
+                  className="-mb-3 mt-1 py-3 text-sm text-navy/70 transition-colors hover:text-navy"
                 >
                   ← Précédent
                 </button>
@@ -393,7 +393,7 @@ export default function QuizPopup() {
               <button
                 type="button"
                 onClick={restart}
-                className="mt-3 block w-full text-sm text-navy/70 transition-colors hover:text-navy"
+                className="-mb-3 block w-full py-3 text-sm text-navy/70 transition-colors hover:text-navy"
               >
                 Refaire le quiz
               </button>
@@ -404,7 +404,7 @@ export default function QuizPopup() {
             <button
               type="button"
               onClick={dismiss}
-              className="mt-5 block w-full text-center text-sm text-navy/70 transition-colors hover:text-navy"
+              className="-mb-3 mt-2 block w-full py-3 text-center text-sm text-navy/70 transition-colors hover:text-navy"
             >
               Continuer ma lecture
             </button>
