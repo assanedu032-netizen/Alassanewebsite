@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — Avancement des missions
 
-> Dernière mise à jour : 2 décembre 2026.
+> Dernière mise à jour : 3 décembre 2026.
 > Statuts : EN COURS · CORRECTION · VALIDATION · ATTENTE ALASSANE · TERMINÉ.
 
 ## Missions
@@ -9,31 +9,45 @@
 | --- | --- | --- | --- |
 | 00 | Prise de connaissance de l'organisation | TERMINÉ | Règlement lu, aucune modification. |
 | 01 | Audit complet du site existant (fond + forme) | TERMINÉ | Rapport remis à Dola. Notes de Claude : exhaustivité 7, fiabilité 8, clarté 8 (sous le seuil de 9, limites expliquées). |
-| 02 | Corrections urgentes et mise à jour de la documentation | VALIDATION | Voir ci-dessous. |
+| 02 | Corrections urgentes et mise à jour de la documentation | ATTENTE ALASSANE | Fusionnée dans `main` (PR #7, commit `255bf49`, 2 décembre). `main` compile (vérifié). Reste à confirmer par Alassane : déploiement Netlify « Published » et article « résistance mentale » visible en ligne. |
+| 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | VALIDATION | Fait et testé sur la branche de travail, **non fusionné** (aucune PR sans autorisation). Voir ci-dessous. |
 
-### Mission 02 — Demandé / Réalisé / Testé / Validé
+### Mission 03 — Demandé / Réalisé / Testé / Validé
+
+Branche de travail : `claude/alassane-coaching-astro-K52VA`, repartie de `main` (5 commits, **local**, non poussé).
 
 | Élément demandé | Réalisé | Testé | Validé |
 | --- | --- | --- | --- |
-| Catégorie de l'article « résistance mentale » : `Mental` → `Mindset` | Oui | Oui — `npm run build` : 14 pages, 0 erreur ; `astro check` : 0 erreur | Non |
-| Débordement du bouton « S'inscrire » du pied de page | Oui — formulaire du pied de page empilé à toutes les largeurs, champ `min-w-0` | Oui — 50 combinaisons page × largeur (390, 768, 1024, 1280, 1440 px) : plus aucun défilement horizontal causé par le pied de page ; contrôle visuel à 1024 et 1440 px | Non |
-| `CLAUDE.md` à jour | Oui (police, tarifs, pages, blog, boutons d'achat, schémas, formulaires) | Relecture | Non |
-| `README.md` à jour | Oui | Relecture | Non |
-| 4 fichiers de suivi | Oui | Relecture | Non |
+| Contrastes de lecture (WCAG AA) | Oui — jeton `gold-ink`, textes `navy/70` et `cream/60` minimum, prix en `gold-dark`, dégradé de la bande photo renforcé, placeholders | Oui — mesure sur pixels réels : 294 échecs (fond uni) + 43 (image/dégradé/placeholders) → **0** ; 3 344 + 44 + 32 éléments mesurés, 14 pages × ordinateur et mobile | Non |
+| Zones tactiles mobiles ≥ 44 px | Oui — menu, pied de page, liens d'articles, FAQ, CTA d'articles, popup quiz (3 écrans) | Oui — 282 + 14 (menu ouvert) + 6 (quiz) cibles sous 44 px → **0** ; zone hors pied de page pixel-identique, seuls le hamburger (2 px) et les CTA d'articles (1 px) bougent | Non |
+| Page 404 personnalisée | Oui — `noindex`, sans canonical, hors sitemap | Oui — réponse HTTP 404 simulée, rendu ordinateur et mobile, sitemap toujours à 14 URL | Non |
+| Nettoyage du code | Oui — 5 blocs de CSS mort supprimés ; classe `.field` (10 copies) ; composant `InstagramIcon` (3 copies) ; prix du JSON-LD lus depuis `site.ts` | Oui — étape de nettoyage : 28 captures **identiques au pixel** et JSON-LD identique | Non |
+| Titres et descriptions SEO | Oui — 14 pages dans les seuils (titre ≤ 60, description 70–155) ; doublon de marque corrigé sur Bilan et Contact ; champs `seoTitle` / `seoDescription` pour les articles | Oui — **texte visible identique** à la référence sur les 14 pages | Non |
 
-Limites de test : Chromium uniquement (Firefox et Safari non testés) ; polices Google non
-chargées pendant les mesures (polices de secours) ; site en ligne non vérifiable depuis
-l'environnement de travail.
+Vérifications finales sur le build propre : `npm run build` 15 pages (14 + 404), `astro check` 0 erreur, 0 lien
+interne cassé, 10 blocs JSON-LD valides, 0 débordement horizontal (50 combinaisons) sauf le titre
+Contact en mobile (volontairement non corrigé).
 
-**Point bloquant avant « TERMINÉ » :** les corrections sont sur la branche de travail
-`claude/alassane-coaching-astro-K52VA`, pas encore sur `main`. Tant qu'elles ne sont pas
-fusionnées dans `main`, Netlify ne publie rien de nouveau. La fusion (pull request) attend
-une demande explicite d'Alassane ou de Dola.
+Limites de test : Chromium uniquement (Firefox et Safari non testés) ; polices Google non chargées
+pendant les mesures (polices de secours) ; site en ligne non vérifiable depuis l'environnement ; Lighthouse
+non exécuté.
 
-## Volontairement non traité (mission 02)
+**À valider par Dola / Alassane (forme, mais visible) :**
+- L'or des étiquettes de section, des petits liens et des prix devient plus **bronze** sur fond clair
+  (`#836820` / `#A98A3C` au lieu de `#C5A44E`) pour respecter les contrastes. L'or de marque reste sur
+  fonds sombres et boutons.
+- La bande photo de l'accueil est un peu plus sombre en bas ; l'icône Instagram du pied de page et du
+  menu mobile reprend le dessin « contour » de la barre de navigation.
+- Texte nouveau, à relire : contenu de la page 404 (« Cette page n'existe pas. … »).
+- Chiffres décoratifs « 01–06 » de la section méthode : plus visibles (opacité 25 % → 60 %) pour atteindre 3:1.
+
+## Volontairement non traité
 
 - Titre « PERSONNELLEMENT » de la page Contact en mobile : à confirmer avec la vraie police
-  Oswald avant toute correction (le seul défilement horizontal restant dans les mesures).
+  Oswald avant toute correction.
+- Images `alassane-action-1.jpg` / `alassane-action-2.jpg` (non utilisées) et `og-default.svg` (source
+  de l'image de partage) : **conservées**, ce sont des fichiers d'Alassane / des références ; suppression
+  à décider par lui.
 - Systeme.io, App Store, Google Play, YouTube, TikTok, email pro : attente de décision.
 - Mentions légales : données personnelles à fournir par Alassane.
 - Contenu, textes et offres : non modifiés.
@@ -50,16 +64,11 @@ une demande explicite d'Alassane ou de Dola.
 8. Email pro, YouTube, TikTok : liens à fournir. Vidéo YouTube `i2_HPT3Catc` : à confirmer.
 9. Branche `claude/alassane-coaching-astro-d6n3ki` (son contenu est strictement identique à `main` — vérifié —, seuls les identifiants de commits diffèrent ; la supprimer ne fait perdre aucun travail) : supprimer ou garder ?
 
-## À venir (issu de l'audit, forme — à prioriser par Dola)
+## À venir
 
-- Contrastes de certains textes (or sur blanc/crème, gris clairs) sous 4,5:1.
-- Zones tactiles trop petites en mobile (liens du menu et du pied de page, questions FAQ).
-- Page 404 dédiée.
-- Prix codés en dur dans le JSON-LD de `/livre` : les lire depuis `site.ts`.
-- Factorisation : icône Instagram (3 copies), classes de champs de formulaire (10 copies).
-- Nettoyage : CSS inutilisé (`.fade-up`, `.btn-soon`, `.stat-xxl`, `.gold-line`), images
-  inutilisées (`alassane-action-1/2`, `og-default.svg`), PNG source de 10 Mo du mockup du livre.
-- Titres SEO jusqu'à 95 caractères et descriptions jusqu'à 204 (coupés par Google).
 - Mesure Lighthouse sur le site réel (jamais exécutée).
 - Message de confirmation après inscription à la newsletter.
-- Garde-fou de build contre les erreurs de contenu.
+- Garde-fou de build contre les erreurs de contenu (ex. vérification avant déploiement).
+- Poids du dépôt : PNG source de 10 Mo du mockup du livre.
+- Titre Contact mobile : confirmation avec Oswald réel.
+- Tests Firefox / Safari et sur vrai téléphone.
