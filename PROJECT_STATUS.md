@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — Avancement des missions
 
-> Dernière mise à jour : 3 décembre 2026.
+> Dernière mise à jour : 3 décembre 2026 (après fusion de la PR #8 et lecture de Netlify).
 > Statuts : EN COURS · CORRECTION · VALIDATION · ATTENTE ALASSANE · TERMINÉ.
 
 ## Missions
@@ -9,8 +9,8 @@
 | --- | --- | --- | --- |
 | 00 | Prise de connaissance de l'organisation | TERMINÉ | Règlement lu, aucune modification. |
 | 01 | Audit complet du site existant (fond + forme) | TERMINÉ | Rapport remis à Dola. Notes de Claude : exhaustivité 7, fiabilité 8, clarté 8 (sous le seuil de 9, limites expliquées). |
-| 02 | Corrections urgentes et mise à jour de la documentation | ATTENTE ALASSANE | Fusionnée dans `main` (PR #7, commit `255bf49`, 2 décembre). `main` compile (vérifié). Reste à confirmer par Alassane : déploiement Netlify « Published » et article « résistance mentale » visible en ligne. |
-| 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | ATTENTE ALASSANE | Fait, testé, **validé par Dola** (sur délégation d'Alassane) après revue visuelle Avant/Après. **PR #8 ouverte, non fusionnée** : fusion quand le domaine est accessible et que le déploiement de la mission 02 est confirmé. Voir ci-dessous. |
+| 02 | Corrections urgentes et mise à jour de la documentation | TERMINÉ (code) | Fusionnée dans `main` (PR #7, `255bf49`). Publiée en production via la branche `K52VA` (voir « Constat Netlify »). |
+| 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | TERMINÉ (code) | Validée par Dola (délégation d'Alassane). **PR #8 fusionnée dans `main`** (`d5313d1`, 3 décembre). En production depuis le push de la branche `K52VA` (3 décembre, 09:44 puis 10:43). |
 
 ### Mission 03 — Demandé / Réalisé / Testé / Validé
 
@@ -42,6 +42,26 @@ non exécuté.
   menu mobile reprend le dessin « contour » de la barre de navigation.
 - Texte nouveau, à relire : contenu de la page 404 (« Cette page n'existe pas. … »).
 - Chiffres décoratifs « 01–06 » de la section méthode : plus visibles (opacité 25 % → 60 %) pour atteindre 3:1.
+
+## Constat Netlify (3 décembre, lecture seule via l'accès Netlify)
+
+- **La production suit la branche `claude/alassane-coaching-astro-K52VA`, pas `main`.** Les déploiements
+  « production » récents sont tous issus de `K52VA` (3 déc. 09:44 et 10:43, état « ready », publiés sur
+  `alassanecoaching.com`). Aucun déploiement de `main` n'apparaît.
+- Conséquence : **chaque push sur `K52VA` met le site en ligne immédiatement**. Les modifications des
+  missions 02 et 03 sont donc en ligne depuis leurs pushs respectifs, avant les validations. Les
+  affirmations « rien n'est en ligne tant que la PR n'est pas fusionnée » étaient fausses.
+- Le contenu de production est identique à celui de `main` (la PR #8 n'a fait que fusionner la même
+  arborescence). Rien à re-déployer pour ça.
+- L'échec de build de `main` (catégorie « Mental ») n'avait donc pas d'effet sur le site en ligne.
+- **Aucun formulaire détecté par Netlify** (liste vide, `forms: not enabled`) : les 4 formulaires
+  (`contact`, `bilan`, `newsletter`, `quiz-lead`) ne sont probablement pas collectés. À corriger en priorité.
+- Non vérifiable depuis l'environnement : l'ouverture des pages en ligne (domaine et `netlify.app` bloqués).
+
+**Décisions à prendre (Dola / Alassane, dans l'interface Netlify) :**
+1. Passer la branche de production de `K52VA` à `main` (Site configuration → Build & deploy → Branches).
+2. Activer la détection des formulaires (Site configuration → Forms), puis relancer un déploiement et
+   tester un envoi.
 
 ## Volontairement non traité
 

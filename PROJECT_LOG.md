@@ -86,3 +86,9 @@
 - Branche poussée, **PR #8 ouverte vers `main`** (sur instruction de Dola). Fusion volontairement
   différée : attendre que le domaine soit accessible et que le déploiement de la mission 02 soit
   confirmé en ligne.
+- **PR #8 fusionnée dans `main`** (`d5313d1`) sur instruction de Dola. `main` extrait et compilé :
+  15 pages, 0 erreur ; contenu identique à la branche.
+- **Découverte (accès Netlify)** : la production est branchée sur `K52VA`, pas sur `main`. Les pushs de
+  `K52VA` (dont ceux des missions 02 et 03) ont été publiés immédiatement. Mes affirmations précédentes
+  (« main intact », « rien n'est en ligne ») étaient inexactes : corrigées ici. Aucun formulaire
+  n'est détecté par Netlify. Décisions proposées : production → `main` ; activer les formulaires.
