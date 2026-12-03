@@ -2,6 +2,7 @@
 title: "Exercices pliométrie détente verticale : les meilleurs exercices"
 heading: "Les meilleurs exercices de pliométrie pour améliorer ta détente verticale"
 description: "Découvre les meilleurs exercices de pliométrie pour améliorer ta détente verticale, sauter plus haut et développer ton explosivité au basketball."
+seoTitle: "Exercices de pliométrie pour ta détente verticale"
 date: 2026-05-29
 category: "Entraînement"
 readingTime: "9 min"

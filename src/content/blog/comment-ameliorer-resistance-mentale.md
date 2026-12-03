@@ -1,6 +1,8 @@
 ---
 title: "Comment améliorer sa résistance mentale : le protocole que j'utilise pour repousser ses limites"
 description: "Et si ta résistance mentale pouvait se travailler comme ta force physique ? Découvre le protocole en 5 étapes que j'utilise avec mes athlètes pour apprendre à continuer quand le cerveau demande d'arrêter."
+seoTitle: "Améliorer sa résistance mentale : protocole en 5 étapes"
+seoDescription: "Découvre le protocole en 5 étapes que j'utilise avec mes athlètes pour continuer l'effort quand le cerveau demande d'arrêter."
 date: 2026-08-31
 category: "Mindset"
 readingTime: "10 min"
