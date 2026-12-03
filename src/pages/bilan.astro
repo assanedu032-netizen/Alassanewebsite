@@ -5,7 +5,8 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 
 <BaseLayout
   title="Réserver un bilan athlétique gratuit — Alassane Coaching"
-  description="Tu sais pas quel programme est fait pour toi ? On en parle. J'évalue ton profil, on définit ton objectif, j'identifie le bon plan. Gratuit, sans engagement."
+  description="Tu sais pas quel programme est fait pour toi ? J'évalue ton profil, on définit ton objectif, j'identifie le bon plan. Gratuit, sans engagement."
+  appendBrand={false}
 >
   <!-- ===================== HERO ===================== -->
   <section class="bg-navy section-padding text-white">
@@ -125,7 +126,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
               name="prenom"
               type="text"
               required
-              class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+              class="field"
             />
           </div>
           <div>
@@ -135,7 +136,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
               name="email"
               type="email"
               required
-              class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+              class="field"
             />
           </div>
         </div>
@@ -147,7 +148,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
               id="niveau"
               name="niveau"
               required
-              class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+              class="field"
             >
               <option value="Débutant">Je débute</option>
               <option value="Intermédiaire">J'ai de l'expérience</option>
@@ -160,7 +161,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
               id="objectif"
               name="objectif"
               required
-              class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+              class="field"
             >
               <option value="Dunker">Dunker</option>
               <option value="Détente durable">Gagner de la détente durable</option>
@@ -177,19 +178,19 @@ import VideoEmbed from '../components/VideoEmbed.astro';
             name="dispos"
             type="text"
             placeholder="Ex. en semaine après 18h, le week-end…"
-            class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy placeholder:text-navy/40 transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+            class="field placeholder:text-navy/70"
           />
         </div>
 
         <div>
           <label for="message" class="mb-2 block text-sm font-medium text-navy">
-            Un mot sur ta situation <span class="text-navy/40">(optionnel — mais ça m'aide à mieux préparer notre échange)</span>
+            Un mot sur ta situation <span class="text-navy/70">(optionnel — mais ça m'aide à mieux préparer notre échange)</span>
           </label>
           <textarea
             id="message"
             name="message"
             rows="4"
-            class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+            class="field"
           ></textarea>
         </div>
 

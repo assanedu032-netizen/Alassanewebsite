@@ -54,4 +54,35 @@
   accueil, livre et à propos résolus en reprenant la version de `main`, la version
   précédente restant dans l'historique) ; catégorie corrigée ; pied de page corrigé ;
   `CLAUDE.md` et `README.md` mis à jour ; création des 4 fichiers de suivi.
-  Fusion dans `main` : en attente (voir `PROJECT_STATUS.md`).
+  Pull request #7 ouverte puis fusionnée dans `main` (commit `255bf49`) sur autorisation
+  explicite d'Alassane. `main` extrait proprement et compilé : 14 pages, 0 erreur. Déploiement
+  Netlify non vérifiable depuis l'environnement : à confirmer par Alassane.
+
+### 3 décembre — Mission 03 (forme), branche de travail locale
+- **Cadre (Dola)** : travail local sur une branche issue de `main`, aucune pull request sans
+  autorisation, aucun changement de contenu, de texte ou d'offre. La branche
+  `claude/alassane-coaching-astro-K52VA` (déjà fusionnée) a été relancée depuis `main`.
+- **Méthode** : référence mesurée avant toute modification (scanner de contrastes sur pixels
+  réels, scanner de zones tactiles, 28 captures), puis une étape = un commit = une preuve.
+  Le premier scanner ignorait les couleurs à transparence de Tailwind 4 : corrigé avant usage.
+- **Nettoyage** : CSS mort retiré (`.btn-soon`, `.stat-xxl`, `.gold-line`, `.prose`, `.fade-up`),
+  classe `.field` commune, prix du JSON-LD lus depuis la config. Prouvé sans effet visuel.
+- **SEO** : titres ≤ 60 et descriptions 70–155 caractères ; doublon « Alassane Coaching · Alassane
+  Coaching » corrigé (Bilan, Contact) ; `seoTitle` / `seoDescription` facultatifs pour les articles
+  afin de ne pas altérer le texte affiché. Texte visible identique sur les 14 pages.
+- **Page 404** : `noindex`, sans canonical, hors sitemap ; option `noindex` ajoutée au gabarit.
+  Texte nouveau à relire par Alassane.
+- **Contrastes** : décision de garder l'or de marque `#C5A44E` pour les fonds sombres et les
+  boutons, et d'ajouter deux variantes pour le fond clair (`gold-ink` `#836820`, `gold-dark`
+  `#A98A3C`) plutôt que d'assombrir la marque partout. 294 + 43 échecs → 0.
+- **Zones tactiles** : agrandies par padding et marge négative, sans déplacer le contenu.
+  282 + 14 + 6 cibles sous 44 px → 0. Icône Instagram unifiée (un composant, un dessin).
+- **Non touché, volontairement** : titre Contact mobile, images d'Alassane non utilisées, contenu.
+- Dossier de validation visuelle Avant/Après (19 comparaisons, vraies polices Oswald/Inter).
+  Mesure avec vraies polices : le titre Contact mobile ne déborde pas (artefact des polices de
+  secours) ; plus aucun débordement sur 50 combinaisons.
+- **Décision (Dola, sur délégation d'Alassane)** : validation de la teinte bronze `#836820`, de la
+  page 404 avec son texte actuel, des contrastes, zones tactiles, SEO et nettoyage.
+- Branche poussée, **PR #8 ouverte vers `main`** (sur instruction de Dola). Fusion volontairement
+  différée : attendre que le domaine soit accessible et que le déploiement de la mission 02 soit
+  confirmé en ligne.

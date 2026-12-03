@@ -2,6 +2,7 @@
 title: "Programme détente verticale débutant : plan simple pour progresser"
 heading: "Programme détente verticale débutant : comment structurer tes premières semaines"
 description: "Découvre comment structurer un programme détente verticale débutant pour développer ta force, ton explosivité et apprendre à sauter plus haut."
+seoTitle: "Programme détente verticale débutant : plan simple"
 date: 2026-05-28
 category: "Entraînement"
 readingTime: "9 min"

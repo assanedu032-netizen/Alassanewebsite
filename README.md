@@ -61,9 +61,18 @@ public/                # favicon, images de partage (OG), robots.txt
 
 1. Créer un fichier `.md` dans `src/content/blog/` avec le front-matter : `title`,
    `description`, `date`, `category`, `readingTime` (facultatif), `draft` (facultatif).
+   Si `title` dépasse 60 caractères ou `description` 155, ajouter `seoTitle` /
+   `seoDescription` (facultatifs) : ils ne servent que pour le `<title>` et la meta description,
+   le texte affiché reste `title` / `description`.
 2. `category` doit être l'une de : `Entraînement`, `Nutrition`, `Science`, `Mindset`,
    `Témoignages`. Toute autre valeur fait **échouer le build** (et donc le déploiement).
 3. Lancer `npm run build` avant de pousser.
+
+## Accessibilité et SEO
+
+- Contrastes WCAG AA : petit texte doré sur fond clair = `text-gold-ink` ; prix et grands titres = `text-gold-dark` ; textes secondaires `text-navy/70` minimum (`text-cream/60` sur fond sombre).
+- Zones tactiles ≥ 44 px sur mobile pour les liens et boutons autonomes.
+- Titres ≤ 60 caractères, descriptions 70–155 caractères. Page `404` en `noindex`.
 
 ## Formulaires (Netlify Forms)
 

@@ -19,6 +19,10 @@ const blog = defineCollection({
       /** H1 affiché si différent du title SEO (sinon on réutilise title). */
       heading: z.string().optional(),
       description: z.string(),
+      /** <title> SEO si le title affiché est trop long (≤ 60 caractères conseillés). */
+      seoTitle: z.string().optional(),
+      /** Meta description si la description affichée est trop longue (≤ 155 caractères conseillés). */
+      seoDescription: z.string().optional(),
       date: z.coerce.date(),
       category: z.enum([
         'Entraînement',

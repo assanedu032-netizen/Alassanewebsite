@@ -51,6 +51,7 @@ réutilisable, **Lighthouse 90+** visé sur toutes les catégories. Pas de code 
 | Article | `/blog/[slug]` | Template dynamique, généré depuis `src/content/blog/` |
 | Contact | `/contact` | Formulaire Netlify + réseaux + FAQ |
 | Mentions légales | `/mentions-legales` | Obligations légales (à compléter par Alassane) |
+| Page introuvable | `404` | Page d'erreur personnalisée (noindex, hors sitemap) |
 
 Composants globaux : **Navbar** (logo gauche, 7 liens, icône Instagram — YouTube dès que le
 lien existe —, CTA or « Acheter le livre », hamburger mobile) et **Footer** (logo + baseline,
@@ -71,6 +72,10 @@ navigation, liens livre, réseaux, newsletter, mentions légales, © 2026).
 > Note typo : la spec initiale prévoyait Georgia. Les titres sont passés à Oswald à la
 > demande d'Alassane (style « broadcast sportif », proche de la couverture du livre).
 > Oswald n'existe pas en italique : le navigateur simule l'oblique.
+
+> Variantes dérivées pour l'accessibilité (contrastes WCAG AA) : **`gold-ink` `#836820`** pour le
+> petit texte doré sur fond clair, **`gold-dark` `#A98A3C`** pour les prix et grands titres sur fond
+> clair. L'or de marque `#C5A44E` reste réservé aux fonds sombres et aux boutons.
 
 Définir ces couleurs/polices en variables Tailwind/CSS dès le départ — ne JAMAIS coder une
 couleur de marque en dur dans un composant.

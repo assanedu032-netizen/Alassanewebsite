@@ -56,8 +56,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title={post.data.title}
-  description={post.data.description}
+  title={post.data.seoTitle ?? post.data.title}
+  description={post.data.seoDescription ?? post.data.description}
   appendBrand={false}
   schema={schema}
   showQuiz={false}
@@ -124,10 +124,10 @@ const schema = {
                 href={`/blog/${p.id}`}
                 class="group rounded-2xl border border-navy/10 p-6 transition-all hover:border-gold hover:shadow-lg"
               >
-                <span class="text-xs font-semibold uppercase tracking-wide text-gold">
+                <span class="text-xs font-semibold uppercase tracking-wide text-gold-ink">
                   {p.data.category}
                 </span>
-                <h3 class="mt-2 text-lg font-bold text-navy group-hover:text-gold-dark">
+                <h3 class="mt-2 text-lg font-bold text-navy group-hover:text-gold-ink">
                   {p.data.title}
                 </h3>
                 <p class="mt-2 text-sm text-navy/70">{p.data.description}</p>
@@ -171,7 +171,7 @@ const schema = {
     margin-bottom: 1.25rem;
   }
   .prose-article :global(a) {
-    color: var(--color-gold-dark);
+    color: var(--color-gold-ink);
     text-decoration: underline;
   }
   .prose-article :global(ul),
@@ -225,6 +225,7 @@ const schema = {
   .prose-article :global(.article-cta-btn) {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
     border-radius: 9999px;
     background: var(--color-gold);
     color: var(--color-navy);
@@ -237,7 +238,10 @@ const schema = {
     background: var(--color-gold-light);
   }
   .prose-article :global(.article-cta-link) {
-    color: var(--color-gold-dark);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-gold-ink);
     font-weight: 600;
     text-decoration: none;
   }

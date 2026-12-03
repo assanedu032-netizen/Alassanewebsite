@@ -253,7 +253,7 @@ export default function QuizPopup() {
             type="button"
             onClick={dismiss}
             aria-label="Fermer le quiz"
-            className="absolute right-4 top-4 text-cream/70 transition-colors hover:text-gold"
+            className="absolute right-1 top-1 p-3 text-cream/70 transition-colors hover:text-gold"
           >
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -295,7 +295,7 @@ export default function QuizPopup() {
               className="text-center"
             >
               <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                <svg className="h-6 w-6 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <svg className="h-6 w-6 text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
@@ -312,7 +312,7 @@ export default function QuizPopup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ton@email.com"
-                className="mt-4 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/40 focus:border-gold focus:outline-none"
+                className="mt-4 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
               />
               <button
                 type="submit"
@@ -324,17 +324,17 @@ export default function QuizPopup() {
               <button
                 type="button"
                 onClick={() => setResult(pendingResult)}
-                className="mt-3 block w-full text-xs text-navy/45 transition-colors hover:text-navy"
+                className="-mb-3.5 -mt-0.5 block w-full py-3.5 text-xs text-navy/70 transition-colors hover:text-navy"
               >
                 Voir sans laisser d'email
               </button>
-              <p className="mt-2 text-[11px] text-navy/40">Pas de spam. Désinscription en un clic.</p>
+              <p className="mt-2 text-[11px] text-navy/70">Pas de spam. Désinscription en un clic.</p>
             </form>
           )}
 
           {!result && !pendingResult && (
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-gold">
+              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-gold-ink">
                 Question {step + 1} / {QUESTIONS.length}
               </p>
               <h3
@@ -352,7 +352,7 @@ export default function QuizPopup() {
                     className="group flex items-center justify-between rounded-xl border border-navy/15 px-4 py-3 text-left text-navy transition-all hover:border-gold hover:bg-cream"
                   >
                     <span className="font-medium">{opt.label}</span>
-                    <span className="text-navy/30 transition-colors group-hover:text-gold">
+                    <span className="text-navy/70 transition-colors group-hover:text-gold">
                       <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="m9 6 6 6-6 6" />
                       </svg>
@@ -364,7 +364,7 @@ export default function QuizPopup() {
                 <button
                   type="button"
                   onClick={() => setStep(step - 1)}
-                  className="mt-4 text-sm text-navy/50 transition-colors hover:text-navy"
+                  className="-mb-3 mt-1 py-3 text-sm text-navy/70 transition-colors hover:text-navy"
                 >
                   ← Précédent
                 </button>
@@ -375,15 +375,15 @@ export default function QuizPopup() {
           {result && program && (
             <div className="text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                <svg className="h-7 w-7 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <svg className="h-7 w-7 text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m5 13 4 4L19 7" />
                 </svg>
               </div>
-              <p className="text-sm text-navy/60">Ton profil correspond à</p>
+              <p className="text-sm text-navy/70">Ton profil correspond à</p>
               <h3 className="mt-1 text-2xl font-bold text-navy" style={{ fontFamily: 'var(--font-heading)' }}>
                 {program.name}
               </h3>
-              <p className="mt-1 text-sm font-medium text-gold-dark">{program.tagline}</p>
+              <p className="mt-1 text-sm font-medium text-gold-ink">{program.tagline}</p>
               <p className="mt-4 rounded-xl bg-cream px-4 py-3 text-sm text-navy/75">
                 {program.why}
               </p>
@@ -393,7 +393,7 @@ export default function QuizPopup() {
               <button
                 type="button"
                 onClick={restart}
-                className="mt-3 block w-full text-sm text-navy/50 transition-colors hover:text-navy"
+                className="-mb-3 block w-full py-3 text-sm text-navy/70 transition-colors hover:text-navy"
               >
                 Refaire le quiz
               </button>
@@ -404,7 +404,7 @@ export default function QuizPopup() {
             <button
               type="button"
               onClick={dismiss}
-              className="mt-5 block w-full text-center text-sm text-navy/45 transition-colors hover:text-navy"
+              className="-mb-3 mt-2 block w-full py-3 text-center text-sm text-navy/70 transition-colors hover:text-navy"
             >
               Continuer ma lecture
             </button>

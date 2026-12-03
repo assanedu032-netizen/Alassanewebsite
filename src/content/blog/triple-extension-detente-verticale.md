@@ -1,6 +1,7 @@
 ---
 title: "La triple extension : la clé de ta détente verticale"
 description: "La triple extension (cheville, genou, hanche) est le moteur de ton saut. Découvre ce que c'est, pourquoi elle compte, et comment l'entraîner pour sauter plus haut."
+seoDescription: "La triple extension (cheville, genou, hanche) est le moteur de ton saut. Ce que c'est, pourquoi elle compte et comment l'entraîner."
 date: 2026-06-02
 category: "Science"
 readingTime: "7 min"

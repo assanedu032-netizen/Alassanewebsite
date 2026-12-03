@@ -25,6 +25,7 @@ const faq = [
 <BaseLayout
   title="Contact — Alassane Coaching"
   description="Une question sur ta commande, l'accès Athletik Hub ou un programme ? Écris à Alassane. Réponse personnelle sous 24-48h."
+  appendBrand={false}
   showQuiz={false}
 >
   <section class="bg-navy section-padding text-white">
@@ -81,7 +82,7 @@ const faq = [
                 name="prenom"
                 type="text"
                 required
-                class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+                class="field"
               />
             </div>
             <div>
@@ -91,7 +92,7 @@ const faq = [
                 name="email"
                 type="email"
                 required
-                class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+                class="field"
               />
             </div>
           </div>
@@ -102,7 +103,7 @@ const faq = [
               id="sujet"
               name="sujet"
               required
-              class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+              class="field"
             >
               <option value="Commande">Commande</option>
               <option value="Athletik Hub">Athletik Hub</option>
@@ -118,7 +119,7 @@ const faq = [
               name="message"
               rows="5"
               required
-              class="w-full rounded-xl border border-navy/12 bg-cream/30 px-4 py-3 text-navy transition-all duration-200 focus:border-gold focus:ring-2 focus:ring-gold/20 focus:outline-none"
+              class="field"
             ></textarea>
           </div>
 
@@ -136,7 +137,7 @@ const faq = [
                 <p class="font-semibold text-navy">{item.q}</p>
                 <p class="mt-2 text-sm text-navy/70">{item.a}</p>
                 {item.q.includes('bilan') && (
-                  <a href="/bilan" class="mt-2 inline-block text-sm font-semibold text-gold-dark underline">
+                  <a href="/bilan" class="-mb-3 -mt-1 inline-block py-3 text-sm font-semibold text-gold-ink underline">
                     Réserver un bilan →
                   </a>
                 )}
@@ -147,16 +148,16 @@ const faq = [
 
         <h2 class="mt-10 font-[var(--font-heading)] text-xl font-bold text-navy">Retrouve-moi aussi ici</h2>
         <div class="mt-4 flex flex-wrap gap-3">
-          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" class="rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
+          <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
             Instagram @alassanecoaching
           </a>
           {SOCIALS.youtube !== '#' && (
-            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" class="rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
+            <a href={SOCIALS.youtube} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
               YouTube
             </a>
           )}
           {SOCIALS.tiktok !== '#' && (
-            <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" class="rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
+            <a href={SOCIALS.tiktok} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center rounded-full border border-navy/12 px-5 py-2.5 text-sm font-medium text-navy transition-all duration-200 hover:border-gold hover:text-gold hover:shadow-md">
               TikTok
             </a>
           )}
