@@ -5,7 +5,6 @@ import StoreBadges from '../components/StoreBadges.astro';
 import { SITE, PROGRAMS, ATHLETIK_HUB_URL, communityHref, communityAttrs } from '../config/site';
 import appHero from '../assets/app-hero.jpg';
 import PhoneMockup from '../components/PhoneMockup.astro';
-import shotProgrammes from '../assets/app/app-programmes.webp';
 import shotSuivi from '../assets/app/app-suivi.webp';
 import shotJournal from '../assets/app/app-journal.webp';
 import shotTitan from '../assets/app/app-titan.webp';
@@ -23,7 +22,7 @@ const screens = [
     shot: shotJournal,
     alt: "Athletik Hub, journal de progression athlétique : exercices, tests et séances enregistrés",
     title: 'Tout est tracé.',
-    text: 'Exercices, tests, séances : retrouve chaque mesure dans ton journal de progression.',
+    text: 'Exercices, tests, séances — retrouve chaque mesure dans ton journal de progression.',
   },
   {
     shot: shotTitan,
@@ -36,12 +35,6 @@ const screens = [
     alt: "Athletik Hub, écran Nutrition : recettes athlète, journal, scan et courses",
     title: 'Mange comme tu t\'entraînes.',
     text: 'Des recettes calibrées, un journal alimentaire et des plans adaptés à tes besoins.',
-  },
-  {
-    shot: shotBuilder,
-    alt: "Athletik Hub, Builder de séances : construire ma séance en trois étapes",
-    title: 'Crée ta propre séance.',
-    text: 'Indique ton objectif, ton temps disponible et ton matériel — Titan te propose une séance sur-mesure.',
   },
 ];
 
@@ -110,8 +103,8 @@ const schema = {
     <div class="container-site max-w-5xl">
       <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
         <PhoneMockup
-          src={shotProgrammes}
-          alt="Athletik Hub, écran Train : programmes Elite Athlete, Vertical Dunk, Microtraining, Triphasique"
+          src={shotBuilder}
+          alt="Athletik Hub, Builder de séances : construire ma séance en trois étapes"
         />
         <div class="text-center md:text-left">
           <p class="eyebrow">100 % gratuite</p>
@@ -119,9 +112,13 @@ const schema = {
           <p class="mt-5 text-lg font-medium leading-relaxed text-navy/85">
             Tout ce dont tu as besoin pour performer, dans une seule application. 100 % gratuite.
           </p>
-          <h3 class="mt-8 text-xl font-bold text-navy">Des parcours complets.</h3>
+          <h3 class="mt-8 text-xl font-bold text-navy">6 programmes adaptés à tes objectifs.</h3>
           <p class="mt-2 leading-relaxed text-navy/75">
             Explosivité, détente, force… choisis ton programme et progresse étape par étape.
+          </p>
+          <h3 class="mt-6 text-xl font-bold text-navy">Crée ta propre séance.</h3>
+          <p class="mt-2 leading-relaxed text-navy/75">
+            Indique ton objectif, ton temps disponible et ton matériel — Titan te propose une séance sur-mesure.
           </p>
         </div>
       </div>
