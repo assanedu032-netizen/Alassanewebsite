@@ -150,5 +150,6 @@
 ### Mission 11 — Visibilité des boutons (4 décembre)
 - `/application` : boutons principaux plus grands (hauteur mini 56 px, texte en gras), pleine largeur sur mobile, texte centré, plus d'espace autour.
   Classe `.btn-cta` ajoutée (utilisée uniquement sur cette page). Couleurs et emplacements inchangés.
-- Libellés non modifiés : « Télécharger gratuitement » contesté (le bouton ouvre la version web, pas un téléchargement) — décision en attente.
+- Libellés : « Télécharger gratuitement » écarté (le bouton ouvre la version web, pas un téléchargement). Libellés confirmés par Alassane :
+  « 🚀 Commencer maintenant » (principal) et « 📖 Découvrir le livre » (secondaire), sur `/application` uniquement.
 
