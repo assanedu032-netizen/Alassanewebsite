@@ -34,6 +34,24 @@ export const SOCIALS = {
 /** Lien vers l'application Athletik Hub (à intégrer où tu veux). */
 export const ATHLETIK_HUB_URL = 'https://athletikfondation.netlify.app/';
 
+/**
+ * Lien d'inscription systeme.io (communauté, webinaires, sortie de l'app).
+ * À renseigner avec le vrai lien. Tant qu'il est vide, les boutons d'inscription
+ * renvoient vers la page /inscription (capture d'email Netlify).
+ */
+export const COMMUNITY_URL: string = '';
+export const communityHref = COMMUNITY_URL || '/inscription';
+/** Lien externe : nouvel onglet. Lien interne (/inscription) : aucun attribut. */
+export const communityAttrs: { target?: string; rel?: string } = COMMUNITY_URL
+  ? { target: '_blank', rel: 'noopener noreferrer' }
+  : {};
+
+/** Liens App Store / Google Play. Vides = bouton « Bientôt disponible » non cliquable. */
+export const STORE_LINKS: { appStore: string; playStore: string } = {
+  appStore: '',
+  playStore: '',
+};
+
 export const BOOK = {
   title: 'Les Secrets de la Détente Verticale',
   pages: 378,

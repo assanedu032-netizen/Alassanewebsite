@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, PROGRAMS, ATHLETIK_HUB_URL } from '../config/site';
+import StoreBadges from '../components/StoreBadges.astro';
+import { SITE, PROGRAMS, ATHLETIK_HUB_URL, communityHref, communityAttrs } from '../config/site';
 import appHero from '../assets/app-hero.jpg';
 
 const schema = {
@@ -15,14 +16,6 @@ const schema = {
     "Application de coaching qui accompagne les lecteurs du livre Les Secrets de la Détente Verticale avec des programmes, des tests et un suivi pour développer la détente verticale et l'explosivité.",
 };
 
-const features = [
-  { title: 'Suivi des séances', body: 'Tu sais toujours où tu en es. Chaque séance trackée, chaque effort compte.' },
-  { title: 'Progression en temps réel', body: 'Tu vois ton évolution semaine après semaine — pas juste tes sensations.' },
-  { title: 'Vidéos de chaque exercice', body: 'Tu exécutes proprement, avec la technique sous les yeux à chaque répétition.' },
-  { title: 'Tests physiques & mesures', body: 'Tu mesures ce qui compte vraiment. Ce que tu mesures, tu peux l\'améliorer.' },
-  { title: '6 programmes prêts à l\'emploi', body: 'Le bon plan selon ton profil — identifié via le Bilan Athletic gratuit.' },
-  { title: 'Conçue pour les lecteurs', body: 'L\'app prolonge le livre : la théorie devient un accompagnement concret, séance par séance.' },
-];
 ---
 
 <BaseLayout
@@ -37,12 +30,11 @@ const features = [
     <div class="container-site max-w-3xl">
       <p class="eyebrow">L'application incluse avec le livre</p>
       <h1 class="display-section">
-        Athletik Hub. Le livre en action.
+        Ton entraînement, dans ta poche.
       </h1>
       <p class="mt-6 text-lg leading-relaxed text-cream/85">
-        La plupart des livres de sport t'arrêtent à la page. Athletik Hub, c'est le
-        prolongement concret de la méthode — les programmes, les tests, le suivi, les
-        vidéos. Tout dans ta poche.
+        Suis tes séances, mesure tes progrès, progresse à ton rythme. L'application qui
+        t'accompagne au quotidien.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a href={ATHLETIK_HUB_URL} target="_blank" rel="noopener noreferrer" class="btn-gold">Accéder à l'application →</a>
@@ -70,23 +62,40 @@ const features = [
     </div>
   </section>
 
-  <!-- ===================== CE QUE FAIT L'APP ===================== -->
+  <!-- ===================== BLOC 2 — CE QUE TU TROUVERAS ===================== -->
   <section class="section-padding bg-white">
-    <div class="container-site">
-      <div class="mx-auto max-w-2xl text-center">
-        <p class="eyebrow">Ce que fait Athletik Hub</p>
-        <h2 class="text-3xl font-bold text-navy sm:text-4xl">Tout ton entraînement, dans ta poche.</h2>
-      </div>
-      <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="container-site max-w-4xl">
+      <h2 class="text-center text-3xl font-bold text-navy sm:text-4xl">Ce que tu trouveras</h2>
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2">
         {
-          features.map((f) => (
-            <div class="card bg-cream/40">
-              <h3 class="text-lg font-bold text-navy">{f.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-navy/70">{f.body}</p>
-            </div>
+          [
+            'Des programmes adaptés à tes objectifs',
+            'Des séances guidées, exercice par exercice',
+            'Le suivi de tes performances dans le temps',
+            'Des conseils pour progresser au-delà des séances',
+          ].map((item) => (
+            <li class="card flex items-start gap-3 bg-cream/40">
+              <svg class="mt-0.5 h-5 w-5 flex-none text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+              </svg>
+              <span class="text-navy/80">{item}</span>
+            </li>
           ))
         }
-      </div>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== BLOC 3 — BIENTÔT DISPONIBLE ===================== -->
+  <section class="section-padding bg-cream">
+    <div class="container-site max-w-3xl text-center">
+      <h2 class="text-3xl font-bold text-navy sm:text-4xl">
+        L'application arrive bientôt sur App Store et Play Store.
+      </h2>
+      <StoreBadges tone="light" class="mt-8 justify-center" />
+      <a href={communityHref} {...communityAttrs} class="btn-gold mt-8">
+        Je m'inscris pour être prévenu à la sortie
+      </a>
     </div>
   </section>
 

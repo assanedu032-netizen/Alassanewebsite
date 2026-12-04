@@ -1,0 +1,43 @@
+---
+import { STORE_LINKS } from '../config/site';
+
+interface Props {
+  /** « dark » pour un fond sombre, « light » pour un fond clair. */
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+
+const { tone = 'dark', class: className = '' } = Astro.props;
+
+const stores = [
+  { name: 'App Store', href: STORE_LINKS.appStore },
+  { name: 'Google Play', href: STORE_LINKS.playStore },
+];
+
+const base =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold';
+const soon =
+  tone === 'dark'
+    ? 'cursor-not-allowed border-cream/35 text-cream/80'
+    : 'cursor-not-allowed border-navy/30 text-navy/70';
+const live =
+  tone === 'dark'
+    ? 'border-gold text-gold transition-colors duration-200 hover:bg-gold hover:text-navy'
+    : 'border-navy text-navy transition-colors duration-200 hover:bg-navy hover:text-cream';
+---
+
+<div class:list={['flex flex-wrap gap-3', className]}>
+  {
+    stores.map((store) =>
+      store.href ? (
+        <a href={store.href} target="_blank" rel="noopener noreferrer" class:list={[base, live]}>
+          {store.name}
+        </a>
+      ) : (
+        <span aria-disabled="true" class:list={[base, soon]}>
+          {store.name} · Bientôt disponible
+        </span>
+      ),
+    )
+  }
+</div>

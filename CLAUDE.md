@@ -38,7 +38,7 @@ réutilisable, **Lighthouse 90+** visé sur toutes les catégories. Pas de code 
 
 ---
 
-## 3. Arborescence (8 pages + 6 articles de blog)
+## 3. Arborescence (9 pages + 6 articles de blog)
 
 | Page | URL | Objectif |
 | --- | --- | --- |
@@ -51,6 +51,7 @@ réutilisable, **Lighthouse 90+** visé sur toutes les catégories. Pas de code 
 | Article | `/blog/[slug]` | Template dynamique, généré depuis `src/content/blog/` |
 | Contact | `/contact` | Formulaire Netlify + réseaux + FAQ |
 | Mentions légales | `/mentions-legales` | Obligations légales (à compléter par Alassane) |
+| Inscription | `/inscription` | Capture d'email « être prévenu » (renvoie vers systeme.io dès que le lien est fourni) |
 | Page introuvable | `404` | Page d'erreur personnalisée (noindex, hors sitemap) |
 
 Composants globaux : **Navbar** (logo gauche, 7 liens, icône Instagram — YouTube dès que le
@@ -127,6 +128,12 @@ couleur de marque en dur dans un composant.
   - Certification **ISSA**
   - Formation privée aux **États-Unis avec des coachs NBA/NFL**
   - 900+ athlètes testés (challenge +7 cm)
+- **Décisions de contenu d'Alassane (3 décembre 2026, transmises par Dola) :** aucun témoignage ni
+  avis tant qu'il n'y en a pas de vrais ; **Athletic Master** non présenté (aucun prix, garantie ni
+  contenu) ; l'histoire « Nanterre / détection » est retirée du site ; les vraies preuves (10 000 €,
+  4 ans, ISSA, États-Unis, NBA/NFL, 900+) sont conservées ; Athletik Hub sera sur App Store et
+  Play Store (boutons « Bientôt disponible » en attendant les liens) ; la phrase « Dieu est grand… »
+  n'est pas publiée tant qu'Alassane ne l'a pas confirmée.
 - **Photos (vraies, à placer dans `/src/assets/`, optimisées WebP) :**
   - *Portrait pro* → page À propos (hero), section histoire, crédibilité.
   - *Photo action terrain 1* (démonstration d'exercice en extérieur, coaching) → section
@@ -185,4 +192,7 @@ Le copy final, page par page, est fourni dans le prompt principal (`PROMPT-CLAUD
 - Email pro : `<!-- TODO: email pro -->`
 - Formulaire : Netlify Forms · champs Prénom, Email, Sujet (Commande / Athletik Hub /
   Programme / Autre), Message · message de confirmation après envoi.
-- Quatre formulaires Netlify au total : `contact`, `bilan`, `newsletter`, `quiz-lead`.
+- Cinq formulaires Netlify au total : `contact`, `bilan`, `newsletter`, `quiz-lead`, `inscription`.
+- Liens à renseigner dans `src/config/site.ts` : `COMMUNITY_URL` (inscription systeme.io) et
+  `STORE_LINKS` (App Store / Google Play). Tant qu'ils sont vides : les boutons d'inscription mènent
+  à `/inscription` et les boutons des stores affichent « Bientôt disponible ».

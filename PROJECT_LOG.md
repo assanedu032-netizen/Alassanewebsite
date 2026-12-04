@@ -92,3 +92,15 @@
   `K52VA` (dont ceux des missions 02 et 03) ont été publiés immédiatement. Mes affirmations précédentes
   (« main intact », « rien n'est en ligne ») étaient inexactes : corrigées ici. Aucun formulaire
   n'est détecté par Netlify. Décisions proposées : production → `main` ; activer les formulaires.
+
+### 4 décembre — Mission 04 (nouveaux textes)
+- **Contestation (Claude → Dola)** d'une première version des textes : faux témoignages et faux avis,
+  « 100 sportifs » au lieu de 900+, 4 programmes sur 6 aux noms modifiés, App Store annoncé sans lien,
+  offre Athletic Master (297 €, garantie) non confirmée. Rien n'a été appliqué.
+- **Décisions d'Alassane (via Dola)** : webinaire = capture d'email vers systeme.io ; Athletic Master retiré ;
+  Athletik Hub bientôt sur les stores ; aucun faux témoignage ; 900+ ; « Dieu est grand… » différé ;
+  Nanterre retiré ; vraies preuves conservées.
+- **Application** sur la branche locale `claude/mission-04-textes` (non poussée, car la production suit
+  `K52VA`). Lien systeme.io et liens des stores absents : réglages vides dans `site.ts`, boutons
+  repliés sur `/inscription` et « Bientôt disponible ». Nouvelle page `/inscription` et formulaire `inscription`.
+

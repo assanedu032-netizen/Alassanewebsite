@@ -11,6 +11,7 @@
 | 01 | Audit complet du site existant (fond + forme) | TERMINÉ | Rapport remis à Dola. Notes de Claude : exhaustivité 7, fiabilité 8, clarté 8 (sous le seuil de 9, limites expliquées). |
 | 02 | Corrections urgentes et mise à jour de la documentation | TERMINÉ (code) | Fusionnée dans `main` (PR #7, `255bf49`). Publiée en production via la branche `K52VA` (voir « Constat Netlify »). |
 | 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | TERMINÉ (code) | Validée par Dola (délégation d'Alassane). **PR #8 fusionnée dans `main`** (`d5313d1`, 3 décembre). En production depuis le push de la branche `K52VA` (3 décembre, 09:44 puis 10:43). |
+| 04 | Nouveaux textes validés (accueil, à propos, Athletik Hub, livre, inscription) | VALIDATION | Appliqués sur la branche locale `claude/mission-04-textes`, **non poussée** (la production suit `K52VA` : un push serait publié). Voir ci-dessous. |
 
 ### Mission 03 — Demandé / Réalisé / Testé / Validé
 
@@ -42,6 +43,27 @@ non exécuté.
   menu mobile reprend le dessin « contour » de la barre de navigation.
 - Texte nouveau, à relire : contenu de la page 404 (« Cette page n'existe pas. … »).
 - Chiffres décoratifs « 01–06 » de la section méthode : plus visibles (opacité 25 % → 60 %) pour atteindre 3:1.
+
+### Mission 04 — Demandé / Réalisé / Testé / Validé
+
+| Élément demandé | Réalisé | Testé | Validé |
+| --- | --- | --- | --- |
+| Textes de l'accueil (blocs 1 à 5) | Oui — accroche en titre, histoire sans Nanterre, Athletik Hub « Bientôt disponible », livre, communauté | Oui — chaque phrase validée présente mot pour mot dans le site compilé | Non |
+| Page À propos (blocs 1 à 5) | Oui — vraies preuves conservées (10 000 €, 4 ans, ISSA, USA, NBA/NFL) ; « Recalé à 14 ans » retiré des meta | Oui (idem) | Non |
+| Page Athletik Hub (blocs 1 à 3) | Oui — boutons App Store / Google Play « Bientôt disponible » ; 6 programmes officiels conservés | Oui (idem) | Non |
+| Page Le Livre (blocs 1 à 3) | Oui | Oui (idem) | Non |
+| Page /inscription | Créée — formulaire email (Netlify) tant que le lien systeme.io manque | Oui (idem) | Non |
+| Exclusions respectées | Aucun témoignage, aucun Athletic Master / prix / garantie, aucun « Nanterre », « 900+ » partout | Oui — 0 mention interdite sur 16 pages | Non |
+
+Non-régression sur 16 pages : contrastes 0 échec, zones tactiles 0, 0 lien cassé, SEO dans les seuils, 15 URL au sitemap.
+
+**À fournir par Alassane (rien n'est inventé en attendant) :**
+1. Le lien d'inscription **systeme.io** (`COMMUNITY_URL`).
+2. Les liens **App Store** et **Google Play** quand ils existent (`STORE_LINKS`).
+3. Décision : garder le lien vers la web-app « Accéder à Athletik Hub » à côté de « Bientôt disponible » ?
+4. Texte de confirmation de /inscription (« C'est noté. ») : à valider.
+
+**Choix de mise en forme (à valider) :** les émojis des textes ne sont pas repris (le site utilise des icônes) ; le bandeau « Pour basketteurs · volleyeurs · athlètes explosifs » et la carte « 56 → 88 cm » de l'accueil sont conservés ; les sections non remplacées (problème, méthode, FAQ, 6 programmes, etc.) restent en place.
 
 ## Constat Netlify (3 décembre, lecture seule via l'accès Netlify)
 

@@ -157,11 +157,9 @@ const faqSchema = {
       </div>
 
       <div>
-        <h2 class="text-3xl font-bold text-navy sm:text-4xl">
-          {BOOK.title} <span class="text-gold-dark">+ Athletik Hub</span>
-        </h2>
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl">{BOOK.title}</h2>
         <p class="mt-4 text-lg italic text-navy/70">
-          La méthode complète — la science du saut, l'explosivité, 6 programmes, 1 application mobile.
+          Tout ce que j'ai appris pour passer de 56 à 88 cm, dans un seul livre.
         </p>
         <p class="mt-6 font-semibold text-navy">
           {BOOK.pages} pages · {BOOK.parts} parties · {BOOK.programs} programmes · 1 application incluse
@@ -182,9 +180,12 @@ const faqSchema = {
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
           <a href={BOOK.amazon} target="_blank" rel="noopener noreferrer" class="btn-gold text-base">
-            Acheter sur Amazon →
+            Obtenir le livre sur Amazon →
           </a>
         </div>
+        <p class="mt-4 text-sm font-medium text-navy/80">
+          Disponible dès maintenant sur Amazon. Broché et version numérique.
+        </p>
         <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-navy/70">
           {
             [
@@ -213,6 +214,22 @@ const faqSchema = {
         <p class="eyebrow">Ce qu'il y a dedans</p>
         <h2 class="text-3xl font-bold text-navy sm:text-4xl">4 parties. Un système complet.</h2>
       </div>
+      <ul class="mx-auto mt-8 max-w-xl space-y-3">
+        {
+          [
+            'Comprendre comment fonctionne la détente',
+            'Des principes applicables dès ta prochaine séance',
+            'Une méthode structurée pour progresser durablement',
+          ].map((item) => (
+            <li class="flex items-start gap-3 text-navy/80">
+              <svg class="mt-0.5 h-5 w-5 flex-none text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
       <div class="mt-14 grid gap-6 md:grid-cols-2">
         {
           parts.map((part) => (

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { COMMUNITY_URL } from '../config/site';
+---
+
+<BaseLayout
+  title="Être prévenu des prochaines dates — Alassane Coaching"
+  description="Rejoins la communauté pour être le premier informé des prochaines masterclass, formations et conseils exclusifs."
+  appendBrand={false}
+  showQuiz={false}
+>
+  <section class="bg-navy section-padding text-white">
+    <div class="container-site max-w-3xl text-center">
+      <h1 class="display-section">Tu veux être prévenu des prochaines dates ?</h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream/85">
+        Rejoins la communauté. Sois le premier informé des prochaines masterclass, formations et
+        conseils exclusifs.
+      </p>
+
+      {
+        COMMUNITY_URL ? (
+          <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" class="btn-gold mt-9">
+            Je m'inscris
+          </a>
+        ) : (
+          <>
+            <div id="inscription-success" hidden class="mx-auto mt-9 max-w-md rounded-xl border border-gold/50 bg-cream p-5 text-navy">
+              <p class="font-semibold">C'est noté.</p>
+            </div>
+            <form
+              name="inscription"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              action="/inscription?success=true"
+              class="mx-auto mt-9 flex max-w-md flex-col gap-3 sm:flex-row"
+            >
+              <input type="hidden" name="form-name" value="inscription" />
+              <p class="hidden">
+                <label>
+                  Ne pas remplir : <input name="bot-field" />
+                </label>
+              </p>
+              <label class="sr-only" for="inscription-email">Adresse email</label>
+              <input
+                id="inscription-email"
+                type="email"
+                name="email"
+                required
+                placeholder="ton@email.com"
+                class="min-h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-white px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
+              />
+              <button type="submit" class="btn-gold min-h-11 whitespace-nowrap">Je m'inscris</button>
+            </form>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    if (new URLSearchParams(window.location.search).get('success') === 'true') {
+      const el = document.getElementById('inscription-success');
+      if (el) {
+        el.hidden = false;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</BaseLayout>
