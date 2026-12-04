@@ -79,6 +79,11 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold px-7 py-3.5 font-semibold text-gold transition-all duration-300 hover:bg-gold hover:text-navy hover:-translate-y-0.5;
   }
 
+  /* Bouton d'appel à l'action principal : plus grand, pleine largeur sur mobile, texte centré. */
+  .btn-cta {
+    @apply min-h-14 w-full px-8 py-4 text-center text-base font-bold leading-snug sm:w-auto sm:px-10 sm:text-lg;
+  }
+
   .container-site {
     @apply mx-auto w-full max-w-[1400px] px-5 sm:px-6 lg:px-8;
   }
