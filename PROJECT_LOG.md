@@ -147,3 +147,9 @@
 - Non appliqué (textes d'origine introuvables) : accueil, livre, À propos, inscription. Texte comparé à `main` : seule `/application` change.
 - Mission 11 prévue : visibilité des boutons d'appel à l'action (CTA) sur toutes les pages.
 
+### Mission 11 — Visibilité des boutons (4 décembre)
+- `/application` : boutons principaux plus grands (hauteur mini 56 px, texte en gras), pleine largeur sur mobile, texte centré, plus d'espace autour.
+  Classe `.btn-cta` ajoutée (utilisée uniquement sur cette page). Couleurs et emplacements inchangés.
+- Libellés : « Télécharger gratuitement » écarté (le bouton ouvre la version web, pas un téléchargement). Libellés confirmés par Alassane :
+  « 🚀 Commencer maintenant » (principal) et « 📖 Découvrir le livre » (secondaire), sur `/application` uniquement.
+
