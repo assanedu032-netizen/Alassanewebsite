@@ -1,9 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StoreBadges from '../components/StoreBadges.astro';
 import { SITE, PROGRAMS, ATHLETIK_HUB_URL, communityHref, communityAttrs } from '../config/site';
-import appHero from '../assets/app-hero.jpg';
 import PhoneMockup from '../components/PhoneMockup.astro';
 import shotSuivi from '../assets/app/app-suivi.webp';
 import shotJournal from '../assets/app/app-journal.webp';
@@ -81,20 +79,21 @@ const schema = {
       </p>
     </div>
 
+    <!-- Coach de performance : texte à gauche, une seule capture à droite -->
     <div class="container-site mt-14">
-      <figure class="relative overflow-hidden rounded-2xl shadow-xl shadow-black/30 ring-1 ring-gold/15">
-        <Image
-          src={appHero}
-          alt="Athletik Hub : aperçu de l'application — programme Vertical Dunk, profil et progression"
-          class="block w-full"
-          widths={[640, 1024, 1456]}
-          sizes="(max-width: 1400px) 100vw, 1400px"
-          loading="eager"
+      <div class="grid items-center gap-10 rounded-3xl border border-gold/20 bg-white/5 px-6 py-12 md:grid-cols-2 md:gap-16 md:px-14 md:py-16">
+        <div class="text-center md:text-left">
+          <h2 class="text-4xl font-bold text-white sm:text-5xl lg:text-6xl">Ton coach de performance</h2>
+          <p class="mt-5 text-lg leading-relaxed text-cream/85">
+            Un coach disponible 24h/24 pour amplifier tes résultats
+          </p>
+        </div>
+        <PhoneMockup
+          src={shotSuivi}
+          alt="Athletik Hub, écran Suivi : composition corporelle, score Athletik et progression des charges"
+          class="shadow-gold/20"
         />
-        <div class="pointer-events-none absolute inset-0 bg-navy mix-blend-lighten"></div>
-        <div class="pointer-events-none absolute inset-0 bg-navy/12"></div>
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy via-navy/50 to-transparent"></div>
-      </figure>
+      </div>
     </div>
   </section>
 
