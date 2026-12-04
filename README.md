@@ -53,7 +53,7 @@ public/                # favicon, images de partage (OG), robots.txt
 | `/a-propos` | Storytelling & crédibilité |
 | `/bilan` | Réservation d'un bilan athlétique gratuit |
 | `/contact` | Formulaire Netlify + FAQ + réseaux |
-| `/inscription` | Capture d'email « être prévenu » (ou lien systeme.io) |
+| `/inscription` | Page « être prévenu » : bouton vers l'inscription systeme.io |
 | `/blog` | Liste des articles publiés |
 | `/blog/[slug]` | Article (généré depuis `src/content/blog/`) |
 | `/mentions-legales` | Mentions légales (à compléter) |
@@ -77,14 +77,13 @@ public/                # favicon, images de partage (OG), robots.txt
 
 ## Formulaires (Netlify Forms)
 
-`contact`, `bilan`, `newsletter`, `quiz-lead`, `inscription` — tous avec honeypot anti-spam. Netlify les
+`contact`, `bilan`, `newsletter`, `quiz-lead` — tous avec honeypot anti-spam. Netlify les
 détecte au build (`data-netlify="true"`).
 
 ## Liens à renseigner
 
-Dans `src/config/site.ts` : `COMMUNITY_URL` (inscription systeme.io) et `STORE_LINKS`
-(App Store, Google Play). Vides = boutons d'inscription vers `/inscription`, boutons des stores
-« Bientôt disponible ».
+Dans `src/config/site.ts` : `COMMUNITY_URL` (inscription systeme.io, renseigné) et `STORE_LINKS`
+(App Store, Google Play : vides = boutons « Bientôt disponible »).
 
 ## À compléter (TODO)
 

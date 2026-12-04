@@ -51,7 +51,7 @@ réutilisable, **Lighthouse 90+** visé sur toutes les catégories. Pas de code 
 | Article | `/blog/[slug]` | Template dynamique, généré depuis `src/content/blog/` |
 | Contact | `/contact` | Formulaire Netlify + réseaux + FAQ |
 | Mentions légales | `/mentions-legales` | Obligations légales (à compléter par Alassane) |
-| Inscription | `/inscription` | Capture d'email « être prévenu » (renvoie vers systeme.io dès que le lien est fourni) |
+| Inscription | `/inscription` | Page « être prévenu » : bouton vers l'inscription systeme.io (nouvel onglet) |
 | Page introuvable | `404` | Page d'erreur personnalisée (noindex, hors sitemap) |
 
 Composants globaux : **Navbar** (logo gauche, 7 liens, icône Instagram — YouTube dès que le
@@ -192,7 +192,7 @@ Le copy final, page par page, est fourni dans le prompt principal (`PROMPT-CLAUD
 - Email pro : `<!-- TODO: email pro -->`
 - Formulaire : Netlify Forms · champs Prénom, Email, Sujet (Commande / Athletik Hub /
   Programme / Autre), Message · message de confirmation après envoi.
-- Cinq formulaires Netlify au total : `contact`, `bilan`, `newsletter`, `quiz-lead`, `inscription`.
-- Liens à renseigner dans `src/config/site.ts` : `COMMUNITY_URL` (inscription systeme.io) et
-  `STORE_LINKS` (App Store / Google Play). Tant qu'ils sont vides : les boutons d'inscription mènent
-  à `/inscription` et les boutons des stores affichent « Bientôt disponible ».
+- Quatre formulaires Netlify au total : `contact`, `bilan`, `newsletter`, `quiz-lead`.
+- Liens dans `src/config/site.ts` : `COMMUNITY_URL` (inscription systeme.io, renseigné : tous les
+  boutons « Je m'inscris… » l'ouvrent dans un nouvel onglet) et `STORE_LINKS` (App Store / Google
+  Play) : vides tant que les liens n'existent pas, les boutons affichent « Bientôt disponible ».

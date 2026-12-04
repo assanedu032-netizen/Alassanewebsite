@@ -12,6 +12,7 @@
 | 02 | Corrections urgentes et mise à jour de la documentation | TERMINÉ (code) | Fusionnée dans `main` (PR #7, `255bf49`). Publiée en production via la branche `K52VA` (voir « Constat Netlify »). |
 | 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | TERMINÉ (code) | Validée par Dola (délégation d'Alassane). **PR #8 fusionnée dans `main`** (`d5313d1`, 3 décembre). En production depuis le push de la branche `K52VA` (3 décembre, 09:44 puis 10:43). |
 | 04 | Nouveaux textes validés (accueil, à propos, Athletik Hub, livre, inscription) | VALIDATION | Appliqués sur la branche locale `claude/mission-04-textes`, **non poussée** (la production suit `K52VA` : un push serait publié). Voir ci-dessous. |
+| 05 | Forme de À propos, boutons « Bientôt disponible », lien systeme.io | VALIDATION | Fait et testé sur la branche locale `claude/mission-04-textes`, **non poussée**. Aucun texte modifié. Voir ci-dessous. |
 
 ### Mission 03 — Demandé / Réalisé / Testé / Validé
 
@@ -58,12 +59,27 @@ non exécuté.
 Non-régression sur 16 pages : contrastes 0 échec, zones tactiles 0, 0 lien cassé, SEO dans les seuils, 15 URL au sitemap.
 
 **À fournir par Alassane (rien n'est inventé en attendant) :**
-1. Le lien d'inscription **systeme.io** (`COMMUNITY_URL`).
+1. ~~Lien d'inscription systeme.io~~ — **reçu et intégré** (mission 05).
 2. Les liens **App Store** et **Google Play** quand ils existent (`STORE_LINKS`).
 3. Décision : garder le lien vers la web-app « Accéder à Athletik Hub » à côté de « Bientôt disponible » ?
-4. Texte de confirmation de /inscription (« C'est noté. ») : à valider.
+4. ~~Texte « C'est noté. »~~ — **sans objet** : le formulaire temporaire est supprimé (mission 05).
 
 **Choix de mise en forme (à valider) :** les émojis des textes ne sont pas repris (le site utilise des icônes) ; le bandeau « Pour basketteurs · volleyeurs · athlètes explosifs » et la carte « 56 → 88 cm » de l'accueil sont conservés ; les sections non remplacées (problème, méthode, FAQ, 6 programmes, etc.) restent en place.
+
+### Mission 05 — Demandé / Réalisé / Testé / Validé
+
+| Élément demandé | Réalisé | Testé | Validé |
+| --- | --- | --- | --- |
+| « Le parcours en données » : même contenu, 2 lignes de 3, plus aéré | Oui — plus de boîtes, séparateurs discrets, chiffres sur une ligne ; **mêmes 6 libellés** | Oui — captures ordinateur et mobile | Non |
+| Photo et intro : voile léger, photo rapprochée | Oui — voile dégradé, colonnes resserrées, titre équilibré (plus de mot isolé) | Oui | Non |
+| « Ce que je propose » : icônes, espacements | Oui — 3 icônes simples, cartes plus aérées | Oui | Non |
+| Bouton final plus visible | Oui — plus grand, ombre, pleine largeur sur mobile | Oui | Non |
+| Boutons « Bientôt disponible » clairement inactifs | Oui — contour en pointillés, fond léger, curseur « interdit » | Oui | Non |
+| Lien systeme.io sur tous les boutons d'inscription, nouvel onglet, formulaire temporaire supprimé | Oui — 5 boutons (accueil, À propos ×2, Athletik Hub, Inscription) ; formulaire `inscription` supprimé | Oui — 5/5 en nouvel onglet, 0 lien `/inscription` restant ; **lien non testé en ligne** (domaine bloqué depuis l'environnement) | Non |
+
+**Preuve « aucun texte modifié » :** texte visible comparé page par page avant/après : identique sur 14 pages ;
+seule `/inscription` diffère, uniquement par la suppression du formulaire (« C'est noté. », champ email).
+47/47 phrases validées toujours présentes. Contrastes 0 échec, zones tactiles 0, 0 débordement.
 
 ## Constat Netlify (3 décembre, lecture seule via l'accès Netlify)
 

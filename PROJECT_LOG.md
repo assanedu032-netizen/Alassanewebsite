@@ -103,4 +103,9 @@
 - **Application** sur la branche locale `claude/mission-04-textes` (non poussée, car la production suit
   `K52VA`). Lien systeme.io et liens des stores absents : réglages vides dans `site.ts`, boutons
   repliés sur `/inscription` et « Bientôt disponible ». Nouvelle page `/inscription` et formulaire `inscription`.
+- **Mission 05 (forme, instruction de Dola)** : chiffres de À propos aérés sans changer un libellé, voile
+  sur la photo, icônes sur « Ce que je propose », bouton final plus visible, boutons « Bientôt disponible »
+  inactifs. Lien systeme.io fourni (`alassanendiayepro1.systeme.io/inscription-7a5d7e23`) intégré partout,
+  nouvel onglet ; formulaire temporaire `inscription` supprimé. Aucun texte modifié (comparaison automatique).
+  Branche locale, non poussée.
 
