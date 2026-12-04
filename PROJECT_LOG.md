@@ -122,4 +122,7 @@
   mention de confidentialité). Aucune section ajoutée ; description « 90 jours / 8 territoires » non reprise.
   Contrôles : 70 phrases validées présentes, 0 mention interdite, contraste 0 échec, zones tactiles 0, 0 débordement (60 combinaisons).
   PR #9 mise à jour, non fusionnée.
+- **Ajustements demandés par Dola/Alassane** : bouton d'accueil « Découvrir l'accompagnement gratuit » ; ancien bloc « Tu veux aller plus loin ? »
+  rétabli (avant l'appel final) ; ancienne accroche « Basketteur, volleyeur, sauteur… » rétablie en ligne sous le sous-titre du héros
+  (le nouveau titre validé reste le H1). « Communauté » / « contenus exclusifs » de l'app confirmés réels : conservés.
 
