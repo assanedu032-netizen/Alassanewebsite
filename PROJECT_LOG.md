@@ -140,3 +140,10 @@
 - Mission 09 (copywriting) : contestée par Claude (textes « actuels » introuvables sur 4 pages, conflits avec les validations de la Mission 07,
   promesses non confirmées) ; en attente de réponse de Dola / Alassane.
 
+### Mission 09 — Copywriting « résultats » (4 décembre)
+- Décisions Dola/Alassane : on remplace uniquement les phrases qui existent ; si le texte d'origine est introuvable ou déjà modifié (Mission 07), on saute.
+  « Pas d'abonnement, pas d'engagement » et « en 30 secondes » confirmés.
+- Appliqué sur `/application` : sous-titre, paragraphe, légendes Programmes / Suivi / TITAN / Nutrition / Builder, section basse.
+- Non appliqué (textes d'origine introuvables) : accueil, livre, À propos, inscription. Texte comparé à `main` : seule `/application` change.
+- Mission 11 prévue : visibilité des boutons d'appel à l'action (CTA) sur toutes les pages.
+
