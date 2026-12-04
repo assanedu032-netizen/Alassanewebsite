@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class?: string;
+}
+
+const { src, alt, class: className = '' } = Astro.props;
+---
+
+<!-- Cadre de téléphone : capture réelle de l'application dans un boîtier navy. -->
+<div
+  class:list={[
+    'mx-auto w-full max-w-[17rem] rounded-[2.5rem] bg-navy-dark p-2.5 shadow-2xl shadow-navy/30 ring-1 ring-gold/30',
+    className,
+  ]}
+>
+  <Image
+    src={src}
+    alt={alt}
+    class="block h-auto w-full rounded-[2rem]"
+    widths={[340, 620]}
+    sizes="272px"
+    loading="lazy"
+  />
+</div>
