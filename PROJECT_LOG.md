@@ -108,4 +108,6 @@
   inactifs. Lien systeme.io fourni (`alassanendiayepro1.systeme.io/inscription-7a5d7e23`) intégré partout,
   nouvel onglet ; formulaire temporaire `inscription` supprimé. Aucun texte modifié (comparaison automatique).
   Branche locale, non poussée.
+- **Mission 06 (Dola)** : web-app conservée et mise en avant (« Accès immédiat à la version web »), bloc stores
+  intitulé « Bientôt sur les stores ». Seule la page `/application` change. Branche locale, non poussée.
 

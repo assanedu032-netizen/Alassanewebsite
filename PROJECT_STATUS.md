@@ -13,6 +13,7 @@
 | 03 | Forme : contrastes, zones tactiles, page 404, nettoyage, titres SEO | TERMINÉ (code) | Validée par Dola (délégation d'Alassane). **PR #8 fusionnée dans `main`** (`d5313d1`, 3 décembre). En production depuis le push de la branche `K52VA` (3 décembre, 09:44 puis 10:43). |
 | 04 | Nouveaux textes validés (accueil, à propos, Athletik Hub, livre, inscription) | VALIDATION | Appliqués sur la branche locale `claude/mission-04-textes`, **non poussée** (la production suit `K52VA` : un push serait publié). Voir ci-dessous. |
 | 05 | Forme de À propos, boutons « Bientôt disponible », lien systeme.io | VALIDATION | Fait et testé sur la branche locale `claude/mission-04-textes`, **non poussée**. Aucun texte modifié. Voir ci-dessous. |
+| 06 | Athletik Hub : accès web mis en avant, « Bientôt sur les stores » | VALIDATION | Fait sur la branche locale, **non poussée**. 3 textes modifiés sur `/application` (instruction de Dola). |
 
 ### Mission 03 — Demandé / Réalisé / Testé / Validé
 
@@ -61,7 +62,7 @@ Non-régression sur 16 pages : contrastes 0 échec, zones tactiles 0, 0 lien cas
 **À fournir par Alassane (rien n'est inventé en attendant) :**
 1. ~~Lien d'inscription systeme.io~~ — **reçu et intégré** (mission 05).
 2. Les liens **App Store** et **Google Play** quand ils existent (`STORE_LINKS`).
-3. Décision : garder le lien vers la web-app « Accéder à Athletik Hub » à côté de « Bientôt disponible » ?
+3. ~~Garder le lien web-app à côté de « Bientôt disponible » ?~~ — **décidé par Dola : oui**, accès web bien visible en premier (mission 06).
 4. ~~Texte « C'est noté. »~~ — **sans objet** : le formulaire temporaire est supprimé (mission 05).
 
 **Choix de mise en forme (à valider) :** les émojis des textes ne sont pas repris (le site utilise des icônes) ; le bandeau « Pour basketteurs · volleyeurs · athlètes explosifs » et la carte « 56 → 88 cm » de l'accueil sont conservés ; les sections non remplacées (problème, méthode, FAQ, 6 programmes, etc.) restent en place.
@@ -80,6 +81,13 @@ Non-régression sur 16 pages : contrastes 0 échec, zones tactiles 0, 0 lien cas
 **Preuve « aucun texte modifié » :** texte visible comparé page par page avant/après : identique sur 14 pages ;
 seule `/inscription` diffère, uniquement par la suppression du formulaire (« C'est noté. », champ email).
 47/47 phrases validées toujours présentes. Contrastes 0 échec, zones tactiles 0, 0 débordement.
+
+### Mission 06 — Athletik Hub (instruction de Dola)
+
+Textes modifiés sur `/application`, et seulement eux : les deux boutons web-app (haut et bas de page, même lien)
+passent de « Accéder à l'application » à **« Accès immédiat à la version web »** ; le titre du bloc stores passe de
+« L'application arrive bientôt sur App Store et Play Store. » à **« Bientôt sur les stores »**. Boutons App Store /
+Google Play inchangés (inactifs). Vérifié : 10/10 phrases attendues, 0 autre page modifiée, contrastes 0 échec, zones tactiles 0.
 
 ## Constat Netlify (3 décembre, lecture seule via l'accès Netlify)
 
