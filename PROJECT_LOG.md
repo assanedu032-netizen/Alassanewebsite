@@ -111,3 +111,9 @@
 - **Mission 06 (Dola)** : web-app conservée et mise en avant (« Accès immédiat à la version web »), bloc stores
   intitulé « Bientôt sur les stores ». Seule la page `/application` change. Branche locale, non poussée.
 
+### Mission 07 — Élévation du site (4 décembre)
+- Instruction reçue avec des textes à intégrer et des recommandations de design (références : Garage Strength, The Pressure Code,
+  Tim Grover). **Forme** appliquée et vérifiée ; **textes** non appliqués (contradictions avec les références officielles et les
+  décisions d'Alassane, voir `PROJECT_STATUS.md`). Animation au défilement et bloc « Me contacter » écartés avec justification.
+- Branche poussée et PR **brouillon** ouverte vers `main` pour obtenir un aperçu Netlify, à la demande d'Alassane. Non fusionnée.
+

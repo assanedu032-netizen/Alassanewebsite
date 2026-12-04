@@ -157,7 +157,7 @@ const faqSchema = {
       </div>
 
       <div>
-        <h2 class="text-3xl font-bold text-navy sm:text-4xl">{BOOK.title}</h2>
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">{BOOK.title}</h2>
         <p class="mt-4 text-lg italic text-navy/70">
           Tout ce que j'ai appris pour passer de 56 à 88 cm, dans un seul livre.
         </p>
@@ -212,7 +212,7 @@ const faqSchema = {
     <div class="container-site">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Ce qu'il y a dedans</p>
-        <h2 class="text-3xl font-bold text-navy sm:text-4xl">4 parties. Un système complet.</h2>
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">4 parties. Un système complet.</h2>
       </div>
       <ul class="mx-auto mt-8 max-w-xl space-y-3">
         {
@@ -236,7 +236,7 @@ const faqSchema = {
             <div class="card">
               <p class="text-sm font-semibold uppercase tracking-wide text-gold-ink">{part.n}</p>
               <h3 class="mt-1 text-xl font-bold text-navy">{part.title}</h3>
-              <p class="mt-3 text-sm leading-relaxed text-navy/70">{part.body}</p>
+              <p class="mt-3 text-base leading-relaxed text-navy/70 sm:text-sm">{part.body}</p>
             </div>
           ))
         }
@@ -249,7 +249,7 @@ const faqSchema = {
     <div class="container-site">
       <div class="mx-auto max-w-2xl text-center">
         <p class="eyebrow">Partie 3</p>
-        <h2 class="text-3xl font-bold text-navy sm:text-4xl">6 programmes. Un pour ton profil.</h2>
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">6 programmes. Un pour ton profil.</h2>
         <p class="mt-4 text-navy/70">
           Tu fais le Bilan Athletic gratuit → le bon programme s'identifie → tu suis.
         </p>
@@ -259,7 +259,7 @@ const faqSchema = {
           PROGRAMS.map((prog) => (
             <div class="group rounded-2xl border border-navy/8 bg-cream/40 p-7 transition-all duration-300 hover:border-gold hover:shadow-lg hover:shadow-gold/10 hover:-translate-y-1">
               <h3 class="font-[var(--font-heading)] text-xl font-bold text-navy">{prog.name}</h3>
-              <p class="mt-2 text-sm text-navy/70">{prog.tagline}</p>
+              <p class="mt-2 text-base text-navy/70 sm:text-sm">{prog.tagline}</p>
             </div>
           ))
         }
@@ -277,7 +277,7 @@ const faqSchema = {
     <div class="container-site grid items-center gap-14 lg:grid-cols-2">
       <div>
         <p class="eyebrow">L'application incluse</p>
-        <h2 class="text-3xl font-bold sm:text-4xl">
+        <h2 class="text-3xl font-bold sm:text-4xl lg:text-5xl">
           Athletik Hub — inclus avec le livre.
         </h2>
         <p class="mt-6 text-lg font-semibold text-gold">
@@ -325,7 +325,7 @@ const faqSchema = {
     <div class="container-site max-w-3xl">
       <div class="text-center">
         <p class="eyebrow">Questions fréquentes</p>
-        <h2 class="text-3xl font-bold text-navy sm:text-4xl">Tout ce que tu te demandes.</h2>
+        <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">Tout ce que tu te demandes.</h2>
       </div>
       <div class="mt-12 divide-y divide-navy/10">
         {
@@ -337,7 +337,7 @@ const faqSchema = {
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
                 </svg>
               </summary>
-              <p class="mt-3 text-sm leading-relaxed text-navy/70">{item.a}</p>
+              <p class="mt-3 text-base leading-relaxed text-navy/70 sm:text-sm">{item.a}</p>
             </details>
           ))
         }
@@ -360,7 +360,7 @@ const faqSchema = {
         sizes="200px"
         loading="lazy"
       />
-      <h2 class="text-3xl font-bold text-navy sm:text-4xl">
+      <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">
         Prêt à construire une vraie détente ?
       </h2>
       <div class="mt-12 grid gap-6 sm:grid-cols-2">

@@ -14,6 +14,7 @@
 | 04 | Nouveaux textes validés (accueil, à propos, Athletik Hub, livre, inscription) | VALIDATION | Appliqués sur la branche locale `claude/mission-04-textes`, **non poussée** (la production suit `K52VA` : un push serait publié). Voir ci-dessous. |
 | 05 | Forme de À propos, boutons « Bientôt disponible », lien systeme.io | VALIDATION | Fait et testé sur la branche locale `claude/mission-04-textes`, **non poussée**. Aucun texte modifié. Voir ci-dessous. |
 | 06 | Athletik Hub : accès web mis en avant, « Bientôt sur les stores » | VALIDATION | Fait sur la branche locale, **non poussée**. 3 textes modifiés sur `/application` (instruction de Dola). |
+| 07 | Élévation du site : forme + nouveaux textes | ATTENTE ALASSANE | **Forme appliquée** (espacement, titres, texte 16 px mobile). **Nouveaux textes NON appliqués** : plusieurs points à clarifier (voir ci-dessous). Aperçu Netlify via PR brouillon. |
 
 ### Mission 03 — Demandé / Réalisé / Testé / Validé
 
@@ -88,6 +89,29 @@ Textes modifiés sur `/application`, et seulement eux : les deux boutons web-app
 passent de « Accéder à l'application » à **« Accès immédiat à la version web »** ; le titre du bloc stores passe de
 « L'application arrive bientôt sur App Store et Play Store. » à **« Bientôt sur les stores »**. Boutons App Store /
 Google Play inchangés (inactifs). Vérifié : 10/10 phrases attendues, 0 autre page modifiée, contrastes 0 échec, zones tactiles 0.
+
+### Mission 07 — Élévation du site (instruction de Dola, relayée par Alassane)
+
+**Appliqué (forme, sans changer un texte ni une couleur) :** sections plus espacées (`py-32` dès sm), cartes plus aérées
+(`p-8`), titres de section plus grands sur ordinateur (`lg:text-5xl`), titres équilibrés (plus de mot isolé), texte courant
+de lecture à 16 px sur mobile. Vérifié : texte visible identique sur 15/15 pages, contrastes 0 échec, zones tactiles 0,
+0 débordement (60 combinaisons).
+
+**Déjà présent, rien à faire :** menu flouté au défilement, boutons ≥ 44 px, survol avec élévation de 2 px, cartes arrondies
+avec ombre légère, alternance de fonds.
+
+**Non appliqué — textes (à clarifier avant toute action) :**
+1. 9 des « anciens » textes cités n'existent pas sur le site ; seuls « En savoir plus », « Mon parcours » et « S'inscrire » existent.
+2. « 90 jours / 8 territoires / missions » décrit le livre alors que le livre vendu est *Les Secrets de la Détente Verticale*
+   (4 parties, 6 programmes) ; « Athletik Master » est un autre produit, non présenté sur le site (décision d'Alassane).
+3. « Télécharge l'application gratuitement », « App Store / Play Store » : aucun lien de store n'existe ; gratuité non confirmée.
+4. « Confidentialité garantie — je ne partage jamais tes informations » : engagement juridique non vérifié (systeme.io traite les données).
+5. « 3 piliers » et « Section Solution » sont de **nouvelles sections** alors que la consigne interdit d'en ajouter.
+6. « Qui suis-je ? » remplace l'histoire validée et ses preuves (10 000 €, 4 ans, ISSA, NBA/NFL).
+7. Le champ « Ton adresse email » exige un formulaire : il a été supprimé (mission 05) au profit du lien systeme.io.
+
+**Non appliqué — forme :** animation d'apparition au défilement (elle avait rendu du contenu invisible en juillet) ; bloc
+« Me contacter » du pied de page (aucun email professionnel disponible).
 
 ## Constat Netlify (3 décembre, lecture seule via l'accès Netlify)
 
