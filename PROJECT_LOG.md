@@ -116,4 +116,10 @@
   Tim Grover). **Forme** appliquée et vérifiée ; **textes** non appliqués (contradictions avec les références officielles et les
   décisions d'Alassane, voir `PROJECT_STATUS.md`). Animation au défilement et bloc « Me contacter » écartés avec justification.
 - Branche poussée et PR **brouillon** ouverte vers `main` pour obtenir un aperçu Netlify, à la demande d'Alassane. Non fusionnée.
+- **Textes Mission 07 appliqués (réponses d'Alassane via Dola)** : accueil (accroche, constat, appel final « Parlons de ton projet »
+  → /contact), À propos (« Qui suis-je ? », « Ma vision »), Athletik Hub (nouveau H1/sous-titre, pastilles « Bientôt
+  disponible — Téléchargement gratuit »), Livre (phrase d'accroche), Inscription (« Restez informé… », bouton systeme.io direct,
+  mention de confidentialité). Aucune section ajoutée ; description « 90 jours / 8 territoires » non reprise.
+  Contrôles : 70 phrases validées présentes, 0 mention interdite, contraste 0 échec, zones tactiles 0, 0 débordement (60 combinaisons).
+  PR #9 mise à jour, non fusionnée.
 

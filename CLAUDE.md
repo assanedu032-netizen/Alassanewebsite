@@ -134,6 +134,9 @@ couleur de marque en dur dans un composant.
   4 ans, ISSA, États-Unis, NBA/NFL, 900+) sont conservées ; Athletik Hub sera sur App Store et
   Play Store (boutons « Bientôt disponible » en attendant les liens) ; la phrase « Dieu est grand… »
   n'est pas publiée tant qu'Alassane ne l'a pas confirmée.
+  **Mission 07 (4 décembre)** : l'application est 100 % gratuite (pastilles « Bientôt disponible — Téléchargement
+  gratuit », aucun lien de store cliquable) ; aucune section ajoutée ; pas de description « 90 jours / 8 territoires » ;
+  mention « Confidentialité garantie — je ne partage jamais tes informations. » conservée.
 - **Photos (vraies, à placer dans `/src/assets/`, optimisées WebP) :**
   - *Portrait pro* → page À propos (hero), section histoire, crédibilité.
   - *Photo action terrain 1* (démonstration d'exercice en extérieur, coaching) → section

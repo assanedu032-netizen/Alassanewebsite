@@ -34,8 +34,9 @@ const live =
           {store.name}
         </a>
       ) : (
-        <span aria-disabled="true" class:list={[base, soon]}>
-          {store.name} · Bientôt disponible
+        <span aria-disabled="true" class:list={[base, soon, 'flex-col !gap-0.5 px-7 py-3 text-center']}>
+          <span class="text-base font-semibold">{store.name}</span>
+          <span class="text-xs font-medium">Bientôt disponible — Téléchargement gratuit</span>
         </span>
       ),
     )

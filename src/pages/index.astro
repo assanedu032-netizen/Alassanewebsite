@@ -73,13 +73,12 @@ const problems = [
     <div class="container-site relative py-24 sm:py-32">
       <div class="mx-auto max-w-4xl text-center">
         <h1 class="display-section">
-          Basketteur, volleyeur, sauteur… Tu t'entraînes dur, mais ta détente et ton explosivité stagnent.<br />
-          <span class="text-gold">Ce n'est pas ta faute.</span>
+          Transforme ton potentiel en performance.<br />
+          <span class="text-gold">Deviens plus fort, durablement.</span>
         </h1>
 
         <p class="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-cream/80 sm:text-lg">
-          Tu donnes tout à l'entraînement, mais les résultats ne suivent pas comme tu le mérites.
-          Tu penses qu'il faut travailler plus. Et si la vraie réponse, c'était de travailler différemment ?
+          L'accompagnement qui te guide pas à pas vers ta meilleure version.
         </p>
 
         <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-gold/25 bg-white/6 px-7 py-5 backdrop-blur-sm sm:gap-5">
@@ -101,7 +100,7 @@ const problems = [
             Découvrir le livre · Kindle {BOOK.priceKindle} →
           </a>
           <a href="/bilan" class="btn-outline text-base">
-            Faire mon bilan gratuit →
+            Découvrir l'accompagnement →
           </a>
         </div>
       </div>
@@ -159,8 +158,9 @@ const problems = [
           Tu travailles dur.<br class="hidden sm:block" />
           Ta détente ne bouge plus.
         </h2>
-        <p class="mt-5 text-lg text-navy/65">
-          Voilà les signaux que je vois chez la plupart des athlètes qui stagnent.
+        <p class="mt-5 text-lg leading-relaxed text-navy/70">
+          Tu travailles dur, mais tu n'obtiens pas les résultats que tu mérites ? Le manque de méthode,
+          la perte de motivation ou les blessures te freinent ? Je suis là pour changer la donne.
         </p>
         <ul class="mt-8 divide-y divide-navy/8">
           {
@@ -304,7 +304,7 @@ const problems = [
             Obtenir le livre →
           </a>
           <a href="/livre" class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-cream">
-            En savoir plus →
+            Découvrir le livre →
           </a>
         </div>
         <p class="mt-4 text-xs text-navy/70">Athletik Hub inclus dans les deux versions.</p>
@@ -361,12 +361,14 @@ const problems = [
   <!-- ===================== COMMUNAUTÉ ===================== -->
   <section class="bg-cream py-16">
     <div class="container-site max-w-2xl text-center">
-      <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">Tu veux aller plus loin ?</h2>
-      <p class="mt-4 text-navy/70">
-        Rejoins la communauté. Des astuces, des conseils, et les prochaines dates pour approfondir
-        ta méthode.
-      </p>
-      <a href={communityHref} {...communityAttrs} class="btn-gold mt-8">Je m'inscris pour être prévenu</a>
+      <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">Prêt à passer à l'étape supérieure ?</h2>
+      <p class="mt-4 text-lg text-navy/70">Tu n'es plus seul. On avance, ensemble.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="/contact" class="btn-gold">Parlons de ton projet</a>
+        <a href={communityHref} {...communityAttrs} class="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-cream">
+          Je m'inscris pour être prévenu
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>

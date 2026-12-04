@@ -164,3 +164,14 @@ avec ombre légère, alternance de fonds.
 - Poids du dépôt : PNG source de 10 Mo du mockup du livre.
 - Titre Contact mobile : confirmation avec Oswald réel.
 - Tests Firefox / Safari et sur vrai téléphone.
+
+## Mission 07 — textes appliqués (4 décembre)
+- Appliqués d'après les 7 réponses d'Alassane : accueil, À propos, Athletik Hub, Livre, Inscription (voir PROJECT_LOG.md).
+- Non repris : « 90 jours / 8 territoires », sections « 3 piliers » / « Solution », formulaire de capture (bouton systeme.io direct).
+- **Points à confirmer par Alassane** : « Télécharge l'application gratuitement » alors que les stores sont « Bientôt disponible »
+  (la version web est, elle, disponible) ; « communauté » et « contenus exclusifs » dans l'app (à vérifier) ; bouton d'accueil
+  « Faire mon bilan gratuit » devenu « Découvrir l'accompagnement » (perd « gratuit », facile à rétablir) ; ancien bloc communauté
+  de l'accueil et accroche « Basketteur, volleyeur… » retirés ; page de politique de confidentialité = mission ultérieure.
+- Toujours en attente : production Netlify → `main`, détection des formulaires, aperçu de PR, liens stores, email pro/YouTube/TikTok,
+  mentions légales (SIRET/RGPD), lien systeme.io à tester en ligne.
+
