@@ -126,3 +126,10 @@
   rétabli (avant l'appel final) ; ancienne accroche « Basketteur, volleyeur, sauteur… » rétablie en ligne sous le sous-titre du héros
   (le nouveau titre validé reste le H1). « Communauté » / « contenus exclusifs » de l'app confirmés réels : conservés.
 
+### Mission 08 — Page Athletik Hub (4 décembre)
+- Page `/application` seule modifiée : 6 captures réelles de l'app (Suivi, Programmes, Builder, Nutrition, TITAN, Journal) intégrées
+  dans des cadres de téléphone (`PhoneMockup.astro`), en alternance sur ordinateur, empilées sur mobile. Barre d'état et barre Android
+  rognées, images en WebP (`src/assets/app/`). Introduction et textes existants conservés.
+- Bloc « Disponible gratuitement » mis en évidence (« Téléchargement gratuit / Inscription gratuite »), pastilles « Bientôt disponible »
+  inchangées, aucun lien de store. Quiz non touché. Pas de capture « Accueil » reçue : la section d'ouverture présente les Programmes.
+
