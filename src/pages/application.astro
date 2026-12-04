@@ -13,8 +13,8 @@ const screens = [
   {
     shot: shotSuivi,
     alt: "Athletik Hub, écran Suivi : composition corporelle, score Athletik et progression des charges",
-    title: 'Mesure tes résultats.',
-    text: 'Suivi de tes charges, de ta composition corporelle et de ton évolution dans le temps.',
+    title: 'Voir croître sa progression, c\'est la meilleure motivation.',
+    text: 'Mesure ce qui compte, pour rester fidèle à tes efforts.',
   },
   {
     shot: shotJournal,
@@ -25,14 +25,14 @@ const screens = [
   {
     shot: shotTitan,
     alt: "Athletik Hub, TITAN le coach IA, avec un extrait gratuit du livre",
-    title: 'Ton coach personnel, toujours disponible.',
-    text: 'Pose tes questions, lis un extrait du livre gratuitement, progresse avec un accompagnement sur-mesure.',
+    title: 'Un coach disponible 24h/24.',
+    text: 'Pas pour remplacer ton travail — pour amplifier tes résultats. Une question, une réponse, une direction claire.',
   },
   {
     shot: shotNutrition,
     alt: "Athletik Hub, écran Nutrition : recettes athlète, journal, scan et courses",
-    title: 'Mange comme tu t\'entraînes.',
-    text: 'Des recettes calibrées, un journal alimentaire et des plans adaptés à tes besoins.',
+    title: 'Ton corps est ton premier équipement.',
+    text: 'Mieux manger, ce n\'est pas compliqué — c\'est simplement avoir les bonnes informations au bon moment.',
   },
 ];
 
@@ -64,11 +64,12 @@ const schema = {
         Athletik Hub — L'application qui te suit partout
       </h1>
       <p class="mt-6 text-lg font-medium leading-relaxed text-cream">
-        Ton entraînement, tes progrès, tes défis — dans ta poche. Partout, tout le temps.
+        Ton effort mérite des résultats visibles. Tu t'entraînes dur. Mais sans repères, difficile de savoir si tu progresses. Athletik Hub transforme chaque séance en données claires. Pour que tu saches exactement où tu vas — et comment y aller plus vite.
       </p>
       <p class="mt-4 leading-relaxed text-cream/85">
-        Des contenus exclusifs, un suivi de tes performances, une communauté qui te tire vers le haut.
-        Télécharge l'application gratuitement et commence ton voyage.
+        Pas juste une autre application de sport. Un endroit où tu vois tes progrès jour après jour.
+        Où tu comprends ce qui fonctionne et ce qui te freine. Où chaque effort te rapproche de ton objectif.
+        Simple. Gratuit. Pour que tu puisses te concentrer sur l'essentiel : devenir plus fort, chaque jour.
       </p>
       <div class="mt-9 flex flex-col gap-3 sm:flex-row">
         <a href={ATHLETIK_HUB_URL} target="_blank" rel="noopener noreferrer" class="btn-gold">Accès immédiat à la version web →</a>
@@ -111,13 +112,13 @@ const schema = {
           <p class="mt-5 text-lg font-medium leading-relaxed text-navy/85">
             Tout ce dont tu as besoin pour performer, dans une seule application. 100 % gratuite.
           </p>
-          <h3 class="mt-8 text-xl font-bold text-navy">6 programmes adaptés à tes objectifs.</h3>
+          <h3 class="mt-8 text-xl font-bold text-navy">Une feuille de route claire.</h3>
           <p class="mt-2 leading-relaxed text-navy/75">
-            Explosivité, détente, force… choisis ton programme et progresse étape par étape.
+            Plus à deviner quoi faire. Tu sais exactement où commencer, où aller, comment progresser.
           </p>
-          <h3 class="mt-6 text-xl font-bold text-navy">Crée ta propre séance.</h3>
+          <h3 class="mt-6 text-xl font-bold text-navy">Parce que ton emploi du temps n'est pas celui des autres.</h3>
           <p class="mt-2 leading-relaxed text-navy/75">
-            Indique ton objectif, ton temps disponible et ton matériel — Titan te propose une séance sur-mesure.
+            Construis une séance qui te ressemble, en 30 secondes. Pas d'excuses, juste de l'action.
           </p>
         </div>
       </div>
@@ -176,12 +177,18 @@ const schema = {
     <div class="container-site max-w-3xl rounded-3xl border-2 border-gold bg-white px-6 py-12 text-center shadow-xl shadow-navy/10 sm:px-12">
       <p class="eyebrow">Disponible gratuitement</p>
       <h2 class="text-3xl font-bold text-navy sm:text-4xl lg:text-5xl">
-        Bientôt sur les stores
+        Commence dès aujourd'hui, sans rien payer.
       </h2>
+      <p class="mt-4 text-lg leading-relaxed text-navy/80">
+        Pas d'abonnement. Pas d'engagement. Juste des outils pour progresser.
+      </p>
       <p class="mt-5 text-lg font-semibold leading-relaxed text-navy">
         ✅ Téléchargement gratuit <span aria-hidden="true">•</span> ✅ Inscription gratuite
       </p>
-      <StoreBadges tone="light" class="mt-8 justify-center" />
+      <p class="mt-8 font-semibold text-navy">
+        Bientôt sur les stores — rejoins la liste d'attente pour être prévenu en premier.
+      </p>
+      <StoreBadges tone="light" class="mt-5 justify-center" />
       <a href={communityHref} {...communityAttrs} class="btn-gold mt-8">
         Je m'inscris pour être prévenu à la sortie
       </a>
