@@ -133,3 +133,10 @@
 - Bloc « Disponible gratuitement » mis en évidence (« Téléchargement gratuit / Inscription gratuite »), pastilles « Bientôt disponible »
   inchangées, aucun lien de store. Quiz non touché. Pas de capture « Accueil » reçue : la section d'ouverture présente les Programmes.
 
+### Mission 10 — Section « Coach de performance » (4 décembre)
+- Sur `/application`, l'image `app-hero.jpg` (trois téléphones, texte illisible) est remplacée par deux colonnes : titre blanc
+  « Ton coach de performance » + « Un coach disponible 24h/24 pour amplifier tes résultats », et une seule capture (TITAN) dans un cadre
+  de téléphone. Boutons, en-tête, bloc « Bientôt disponible » et autres sections inchangés ; image inutilisée supprimée.
+- Mission 09 (copywriting) : contestée par Claude (textes « actuels » introuvables sur 4 pages, conflits avec les validations de la Mission 07,
+  promesses non confirmées) ; en attente de réponse de Dola / Alassane.
+
