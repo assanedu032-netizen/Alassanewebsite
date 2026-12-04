@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { communityHref, communityAttrs } from '../config/site';
+---
+
+<BaseLayout
+  title="Restez informé — Alassane Coaching"
+  description="Recevez des conseils exclusifs, les prochaines actualités et les astuces partagées uniquement avec la communauté."
+  appendBrand={false}
+  showQuiz={false}
+>
+  <section class="bg-navy section-padding text-white">
+    <div class="container-site max-w-3xl text-center">
+      <h1 class="display-section">Restez informé. Progressez avec nous.</h1>
+      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream/85">
+        Recevez des conseils exclusifs, les prochaines actualités et les astuces que je partage
+        uniquement avec ma communauté.
+      </p>
+      <a href={communityHref} {...communityAttrs} class="btn-gold mt-9">Rejoindre la communauté</a>
+      <p class="mt-5 text-sm text-cream/70">
+        Confidentialité garantie — je ne partage jamais tes informations.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

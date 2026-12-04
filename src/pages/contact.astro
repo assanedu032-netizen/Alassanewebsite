@@ -135,7 +135,7 @@ const faq = [
             faq.map((item) => (
               <div class="rounded-xl border border-navy/8 bg-cream/40 p-5">
                 <p class="font-semibold text-navy">{item.q}</p>
-                <p class="mt-2 text-sm text-navy/70">{item.a}</p>
+                <p class="mt-2 text-base text-navy/70 sm:text-sm">{item.a}</p>
                 {item.q.includes('bilan') && (
                   <a href="/bilan" class="-mb-3 -mt-1 inline-block py-3 text-sm font-semibold text-gold-ink underline">
                     Réserver un bilan →

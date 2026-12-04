@@ -86,3 +86,43 @@
 - Branche poussée, **PR #8 ouverte vers `main`** (sur instruction de Dola). Fusion volontairement
   différée : attendre que le domaine soit accessible et que le déploiement de la mission 02 soit
   confirmé en ligne.
+- **PR #8 fusionnée dans `main`** (`d5313d1`) sur instruction de Dola. `main` extrait et compilé :
+  15 pages, 0 erreur ; contenu identique à la branche.
+- **Découverte (accès Netlify)** : la production est branchée sur `K52VA`, pas sur `main`. Les pushs de
+  `K52VA` (dont ceux des missions 02 et 03) ont été publiés immédiatement. Mes affirmations précédentes
+  (« main intact », « rien n'est en ligne ») étaient inexactes : corrigées ici. Aucun formulaire
+  n'est détecté par Netlify. Décisions proposées : production → `main` ; activer les formulaires.
+
+### 4 décembre — Mission 04 (nouveaux textes)
+- **Contestation (Claude → Dola)** d'une première version des textes : faux témoignages et faux avis,
+  « 100 sportifs » au lieu de 900+, 4 programmes sur 6 aux noms modifiés, App Store annoncé sans lien,
+  offre Athletic Master (297 €, garantie) non confirmée. Rien n'a été appliqué.
+- **Décisions d'Alassane (via Dola)** : webinaire = capture d'email vers systeme.io ; Athletic Master retiré ;
+  Athletik Hub bientôt sur les stores ; aucun faux témoignage ; 900+ ; « Dieu est grand… » différé ;
+  Nanterre retiré ; vraies preuves conservées.
+- **Application** sur la branche locale `claude/mission-04-textes` (non poussée, car la production suit
+  `K52VA`). Lien systeme.io et liens des stores absents : réglages vides dans `site.ts`, boutons
+  repliés sur `/inscription` et « Bientôt disponible ». Nouvelle page `/inscription` et formulaire `inscription`.
+- **Mission 05 (forme, instruction de Dola)** : chiffres de À propos aérés sans changer un libellé, voile
+  sur la photo, icônes sur « Ce que je propose », bouton final plus visible, boutons « Bientôt disponible »
+  inactifs. Lien systeme.io fourni (`alassanendiayepro1.systeme.io/inscription-7a5d7e23`) intégré partout,
+  nouvel onglet ; formulaire temporaire `inscription` supprimé. Aucun texte modifié (comparaison automatique).
+  Branche locale, non poussée.
+- **Mission 06 (Dola)** : web-app conservée et mise en avant (« Accès immédiat à la version web »), bloc stores
+  intitulé « Bientôt sur les stores ». Seule la page `/application` change. Branche locale, non poussée.
+
+### Mission 07 — Élévation du site (4 décembre)
+- Instruction reçue avec des textes à intégrer et des recommandations de design (références : Garage Strength, The Pressure Code,
+  Tim Grover). **Forme** appliquée et vérifiée ; **textes** non appliqués (contradictions avec les références officielles et les
+  décisions d'Alassane, voir `PROJECT_STATUS.md`). Animation au défilement et bloc « Me contacter » écartés avec justification.
+- Branche poussée et PR **brouillon** ouverte vers `main` pour obtenir un aperçu Netlify, à la demande d'Alassane. Non fusionnée.
+- **Textes Mission 07 appliqués (réponses d'Alassane via Dola)** : accueil (accroche, constat, appel final « Parlons de ton projet »
+  → /contact), À propos (« Qui suis-je ? », « Ma vision »), Athletik Hub (nouveau H1/sous-titre, pastilles « Bientôt
+  disponible — Téléchargement gratuit »), Livre (phrase d'accroche), Inscription (« Restez informé… », bouton systeme.io direct,
+  mention de confidentialité). Aucune section ajoutée ; description « 90 jours / 8 territoires » non reprise.
+  Contrôles : 70 phrases validées présentes, 0 mention interdite, contraste 0 échec, zones tactiles 0, 0 débordement (60 combinaisons).
+  PR #9 mise à jour, non fusionnée.
+- **Ajustements demandés par Dola/Alassane** : bouton d'accueil « Découvrir l'accompagnement gratuit » ; ancien bloc « Tu veux aller plus loin ? »
+  rétabli (avant l'appel final) ; ancienne accroche « Basketteur, volleyeur, sauteur… » rétablie en ligne sous le sous-titre du héros
+  (le nouveau titre validé reste le H1). « Communauté » / « contenus exclusifs » de l'app confirmés réels : conservés.
+
