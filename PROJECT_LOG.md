@@ -153,3 +153,11 @@
 - Libellés : « Télécharger gratuitement » écarté (le bouton ouvre la version web, pas un téléchargement). Libellés confirmés par Alassane :
   « 🚀 Commencer maintenant » (principal) et « 📖 Découvrir le livre » (secondaire), sur `/application` uniquement.
 
+### 5 décembre — Intro « Qui suis-je ? » (À propos)
+- Intro « Qui suis-je ? » : une première version « problème d'abord » (seau percé) a été appliquée puis remplacée, sur instruction de Dola,
+  par un texte à la première personne (« Je suis Alassane Ndiaye, coach certifié ISSA… », 56 → 88 cm, 900+ athlètes, « Mon engagement… »).
+  Reste de la page inchangé. Le seau percé n'est donc plus sur le site.
+- Décisions Dola/Alassane notées : contact et bilan restent sur Netlify Forms (activation par Alassane) ; newsletter et quiz vers Systeme.io
+  (sans Tally pour l'instant) ; quiz : 4 objectifs (détente / puissance / progresser sans se blesser / bien démarrer), e-mail optionnel
+  (« Recevoir des conseils par e-mail »), lien `athletikfondation.netlify.app`. Athletik Master non mentionné. Quiz à développer après fusion de cette PR.
+
