@@ -153,3 +153,10 @@
 - Libellés : « Télécharger gratuitement » écarté (le bouton ouvre la version web, pas un téléchargement). Libellés confirmés par Alassane :
   « 🚀 Commencer maintenant » (principal) et « 📖 Découvrir le livre » (secondaire), sur `/application` uniquement.
 
+### 5 décembre — Intro « Qui suis-je ? » (À propos)
+- Nouvelle intro « problème d'abord » (seau percé, 163 h confirmés par Alassane), version validée : « Certifié ISSA » (et non « diplômé »),
+  « Plus de 900 athlètes ont appliqué ces principes ». Remplace l'ancienne intro (« Je suis Alassane. Coach, passionné… »). Reste de la page inchangé.
+- Décisions Dola/Alassane notées : contact et bilan restent sur Netlify Forms (activation par Alassane) ; newsletter et quiz vers Systeme.io
+  (sans Tally pour l'instant) ; quiz : 4 objectifs (détente / puissance / progresser sans se blesser / bien démarrer), e-mail optionnel
+  (« Recevoir des conseils par e-mail »), lien `athletikfondation.netlify.app`. Athletik Master non mentionné. Quiz à développer après fusion de cette PR.
+
