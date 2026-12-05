@@ -15,7 +15,7 @@
 
 Site vitrine + blog en **français**, dont le but n°1 est de **vendre le livre
 « Les Secrets de la Détente Verticale »** et de convertir les visiteurs vers
-**Athletik Hub Gratuit (3 jours offerts)**.
+**Athletik Hub** (application 100 % gratuite).
 
 Le site doit **vendre, rassurer et créer de la confiance** — pas seulement être beau.
 
@@ -150,16 +150,25 @@ couleur de marque en dur dans un composant.
 
 ## 8. Lead magnet — Popup Athletik Hub
 
-Popup qui apparaît après quelques secondes sur le site, premium et marketing.
+Popup qui apparaît après quelques secondes sur le site, premium et marketing. Le quiz **qualifie** le
+visiteur puis l'envoie vers l'application pour son programme complet : **aucun nom de programme n'est
+affiché** dans le popup. L'e-mail est facultatif.
 
 - **Titre :** Quel programme est vraiment fait pour toi ?
-- **Corps :** Tu veux améliorer ta détente, ton explosivité ou ton niveau athlétique, mais
-  tu ne sais pas par où commencer ? Réponds à quelques questions rapides et découvre le
-  programme Athletik Hub le plus adapté à ton profil. À la fin, tu testes gratuitement ton
-  programme pendant **3 jours**.
-- **CTA principal :** `Trouver mon programme`
-- **Lien secondaire :** `Continuer ma lecture`
-- Le quiz recommande **1 des 6 programmes** (§6). Composant React (îlot Astro).
+- **Corps :** Tu veux améliorer ta détente, ton explosivité ou ton niveau athlétique, mais tu ne sais pas
+  par où commencer ? Réponds à 3 questions rapides. À la fin, tu as directement accès à l'application.
+- **Questions :** niveau · objectif (4 choix) · temps disponible.
+- **Étape e-mail (facultative) :** « Une dernière chose » — e-mail + case « Recevoir des conseils par
+  e-mail » (obligatoire pour envoyer) ; bouton « Passer cette étape ». Envoi vers le formulaire Netlify
+  `quiz-lead` (à brancher plus tard sur Systeme.io).
+- **Page de fin :** « C'est prêt ! Découvre ton programme personnalisé dans l'application. » + bouton
+  « 🚀 Accéder à mon programme » (`ATHLETIK_HUB_URL`, nouvel onglet).
+- **Profil enregistré avec le contact (jamais affiché) — validé par Alassane, 5 décembre 2026 :** détente et
+  hauteur de saut → Vertical Dunk ; puissance et explosivité → EXPLOSE+ ; progresser sans me blesser →
+  Triphasique ; je débute / bases solides → Microtraining (peu de temps) ou SHRED Explose. Elite Athlete
+  n'est pas suggéré.
+- **CTA secondaire :** `Continuer ma lecture`
+- Composant React (îlot Astro).
 
 ---
 

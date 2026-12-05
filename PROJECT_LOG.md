@@ -153,3 +153,18 @@
 - Libellés : « Télécharger gratuitement » écarté (le bouton ouvre la version web, pas un téléchargement). Libellés confirmés par Alassane :
   « 🚀 Commencer maintenant » (principal) et « 📖 Découvrir le livre » (secondaire), sur `/application` uniquement.
 
+### 5 décembre — Intro « Qui suis-je ? » (À propos)
+- Intro « Qui suis-je ? » : une première version « problème d'abord » (seau percé) a été appliquée puis remplacée, sur instruction de Dola,
+  par un texte à la première personne (« Je suis Alassane Ndiaye, coach certifié ISSA… », 56 → 88 cm, 900+ athlètes, « Mon engagement… »).
+  Reste de la page inchangé. Le seau percé n'est donc plus sur le site.
+- Décisions Dola/Alassane notées : contact et bilan restent sur Netlify Forms (activation par Alassane) ; newsletter et quiz vers Systeme.io
+  (sans Tally pour l'instant) ; quiz : 4 objectifs (détente / puissance / progresser sans se blesser / bien démarrer), e-mail optionnel
+  (« Recevoir des conseils par e-mail »), lien `athletikfondation.netlify.app`. Athletik Master non mentionné. Quiz à développer après fusion de cette PR.
+
+### 5 décembre — Quiz Athletik Hub (popup)
+- Objectifs et correspondances validés par Alassane (détente → Vertical Dunk, puissance → EXPLOSE+, sans blessure → Triphasique, bases → Microtraining / SHRED Explose).
+- Parcours final (instruction Dola/Alassane) : 3 questions → étape e-mail facultative (case « Recevoir des conseils par e-mail », bouton « Passer cette étape »)
+  → page « C'est prêt ! » avec « 🚀 Accéder à mon programme » vers athletikfondation.netlify.app. Aucun nom de programme affiché ; le profil suggéré est
+  seulement enregistré avec le contact. Plus de mention « 3 jours ». Elite Athlete n'est pas suggéré. Formulaire caché `quiz-lead` complété (temps, consentement).
+- Décision de coûts : regrouper les changements, une seule mise en ligne à la fin.
+
