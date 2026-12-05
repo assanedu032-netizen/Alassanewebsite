@@ -4,8 +4,8 @@ import { ATHLETIK_HUB_URL } from '../../config/site';
 /*
   Popup Lead Magnet — Quiz Athletik Hub (CLAUDE.md §8)
   Îlot React monté dans le BaseLayout. Apparaît après ~5 s.
-  Le quiz pose 3 questions rapides et recommande un programme. Le lien vers l'application est
-  visible dès le résultat ; l'e-mail est optionnel (case « Recevoir des conseils par e-mail »).
+  Le quiz pose 3 questions rapides pour qualifier le visiteur (le nom du programme n'est pas affiché),
+  propose une étape e-mail facultative, puis l'envoie vers l'application pour son programme complet.
 */
 
 const STORAGE_KEY = 'athletik-quiz-seen';
@@ -18,44 +18,13 @@ type ProgramId =
   | 'microtraining'
   | 'explose-plus';
 
-interface Program {
-  id: ProgramId;
-  name: string;
-  tagline: string;
-  why: string;
-}
-
-const PROGRAMS: Record<ProgramId, Program> = {
-  'vertical-dunk': {
-    id: 'vertical-dunk',
-    name: 'Vertical Dunk',
-    tagline: "Un seul objectif : t'amener à dunker",
-    why: 'Tu veux gagner en détente et en hauteur de saut : tout est orienté vers ce résultat.',
-  },
-  triphasique: {
-    id: 'triphasique',
-    name: 'Triphasique',
-    tagline: '3 phases progressives, détente complète et durable',
-    why: 'Tu veux progresser sans te blesser : une progression structurée, sans brûler les étapes.',
-  },
-  'shred-explose': {
-    id: 'shred-explose',
-    name: 'SHRED Explose',
-    tagline: 'La fondation explosive pour bien démarrer',
-    why: "Tu veux construire des bases solides : on pose d'abord une fondation explosive saine.",
-  },
-  microtraining: {
-    id: 'microtraining',
-    name: 'Microtraining',
-    tagline: 'Haute intensité, peu de temps, zéro compromis',
-    why: 'Peu de temps disponible : des séances courtes, intenses, efficaces.',
-  },
-  'explose-plus': {
-    id: 'explose-plus',
-    name: 'EXPLOSE+',
-    tagline: 'Puissance maximale pour athlètes avancés',
-    why: 'Tu veux gagner en puissance et en explosivité : ce programme pousse ta puissance au maximum.',
-  },
+// Noms des programmes : enregistrés avec le contact (jamais affichés au visiteur).
+const PROGRAM_NAMES: Record<ProgramId, string> = {
+  'vertical-dunk': 'Vertical Dunk',
+  triphasique: 'Triphasique',
+  'shred-explose': 'SHRED Explose',
+  microtraining: 'Microtraining',
+  'explose-plus': 'EXPLOSE+',
 };
 
 interface Option {
@@ -118,10 +87,11 @@ export default function QuizPopup() {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
+  // Profil calculé à la fin des questions (étape e-mail, puis page de fin).
   const [result, setResult] = useState<ProgramId | null>(null);
+  const [done, setDone] = useState(false);
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
-  const [sent, setSent] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -161,7 +131,7 @@ export default function QuizPopup() {
     if (step < QUESTIONS.length - 1) {
       setStep(step + 1);
     } else {
-      // Dernière question : le résultat et le lien de l'application s'affichent tout de suite.
+      // Dernière question : étape e-mail (facultative), puis page de fin vers l'application.
       setResult(recommend(next));
     }
   }
@@ -174,7 +144,7 @@ export default function QuizPopup() {
       const body = new URLSearchParams({
         'form-name': 'quiz-lead',
         email,
-        programme: PROGRAMS[result].name,
+        programme: PROGRAM_NAMES[result],
         objectif: answers.objectif ?? '',
         niveau: answers.niveau ?? '',
         temps: answers.temps ?? '',
@@ -188,7 +158,7 @@ export default function QuizPopup() {
     } catch {
       /* on ne bloque jamais l'affichage du résultat */
     }
-    setSent(true);
+    setDone(true);
   }
 
   function restart() {
@@ -197,7 +167,7 @@ export default function QuizPopup() {
     setResult(null);
     setEmail('');
     setConsent(false);
-    setSent(false);
+    setDone(false);
   }
 
   // Fermeture clavier (Échap)
@@ -212,8 +182,7 @@ export default function QuizPopup() {
 
   if (!open) return null;
 
-  const program = result ? PROGRAMS[result] : null;
-  const progress = result ? 100 : (step / QUESTIONS.length) * 100;
+  const progress = done ? 100 : result ? 92 : (step / QUESTIONS.length) * 100;
   const emailValid = /.+@.+\..+/.test(email) && consent;
 
   return (
@@ -249,7 +218,7 @@ export default function QuizPopup() {
             Athletik Hub
           </p>
           <h2 id="quiz-title" className="pr-8 font-serif text-xl font-bold" style={{ fontFamily: 'var(--font-heading)' }}>
-            {result ? 'Ton programme recommandé' : 'Quel programme est vraiment fait pour toi ?'}
+            {done ? 'C’est prêt !' : 'Quel programme est vraiment fait pour toi ?'}
           </h2>
           {/* Barre de progression */}
           <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
@@ -310,20 +279,72 @@ export default function QuizPopup() {
             </div>
           )}
 
-          {result && program && (
+          {/* Étape e-mail, facultative. */}
+          {result && !done && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitEmail();
+              }}
+              className="text-center"
+            >
+              <h3 className="text-lg font-bold text-navy" style={{ fontFamily: 'var(--font-heading)' }}>
+                Une dernière chose (facultatif)
+              </h3>
+              <p className="mx-auto mt-2 max-w-sm text-sm text-navy/70">
+                Laisse ton e-mail si tu veux recevoir des conseils. Tu peux aussi passer cette étape.
+              </p>
+              <label htmlFor="quiz-email" className="sr-only">
+                Ton e-mail
+              </label>
+              <input
+                id="quiz-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="ton@email.com"
+                autoComplete="email"
+                className="mt-4 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
+              />
+              <label className="mt-3 flex min-h-11 cursor-pointer items-center justify-center gap-3 text-sm text-navy/80">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="h-5 w-5 flex-none accent-[#1b2a4a]"
+                />
+                <span>Recevoir des conseils par e-mail</span>
+              </label>
+              <button
+                type="submit"
+                disabled={!emailValid}
+                className="btn-gold mt-3 w-full disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Continuer
+              </button>
+              <button
+                type="button"
+                onClick={() => setDone(true)}
+                className="-mb-3 mt-1 block w-full py-3 text-sm text-navy/70 transition-colors hover:text-navy"
+              >
+                Passer cette étape
+              </button>
+            </form>
+          )}
+
+          {/* Page de fin : aucun nom de programme, tout se passe dans l'application. */}
+          {done && (
             <div className="text-center">
               <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
                 <svg className="h-7 w-7 text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="m5 13 4 4L19 7" />
                 </svg>
               </div>
-              <p className="text-sm text-navy/70">Ton profil correspond à</p>
-              <h3 className="mt-1 text-2xl font-bold text-navy" style={{ fontFamily: 'var(--font-heading)' }}>
-                {program.name}
+              <h3 className="text-2xl font-bold text-navy" style={{ fontFamily: 'var(--font-heading)' }}>
+                C’est prêt !
               </h3>
-              <p className="mt-1 text-sm font-medium text-gold-ink">{program.tagline}</p>
-              <p className="mt-4 rounded-xl bg-cream px-4 py-3 text-sm text-navy/75">
-                {program.why}
+              <p className="mt-3 text-base leading-relaxed text-navy/75">
+                Découvre ton programme personnalisé dans l’application.
               </p>
               <a
                 href={ATHLETIK_HUB_URL}
@@ -331,53 +352,9 @@ export default function QuizPopup() {
                 rel="noopener noreferrer"
                 className="btn-gold btn-cta mt-6"
               >
-                Accéder à l'application
+                <span aria-hidden="true">🚀</span> Accéder à mon programme
               </a>
-              <p className="mt-2 text-xs text-navy/70">Accès gratuit, sans inscription obligatoire.</p>
-
-              {/* E-mail facultatif */}
-              {sent ? (
-                <p className="mt-5 rounded-xl bg-cream px-4 py-3 text-sm font-medium text-navy" role="status">
-                  Merci, c'est noté. À bientôt dans ta boîte mail.
-                </p>
-              ) : (
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    submitEmail();
-                  }}
-                  className="mt-5 border-t border-navy/10 pt-5 text-left"
-                >
-                  <label htmlFor="quiz-email" className="text-sm font-semibold text-navy">
-                    Ton e-mail (facultatif)
-                  </label>
-                  <input
-                    id="quiz-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="ton@email.com"
-                    autoComplete="email"
-                    className="mt-2 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
-                  />
-                  <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-navy/80">
-                    <input
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => setConsent(e.target.checked)}
-                      className="h-5 w-5 flex-none accent-[#1b2a4a]"
-                    />
-                    <span>Recevoir des conseils par e-mail</span>
-                  </label>
-                  <button
-                    type="submit"
-                    disabled={!emailValid}
-                    className="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-cream mt-3 w-full disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:!bg-transparent disabled:hover:!text-navy"
-                  >
-                    Recevoir les conseils
-                  </button>
-                </form>
-              )}
+              <p className="mt-2 text-xs text-navy/70">Accès gratuit.</p>
               <button
                 type="button"
                 onClick={restart}

@@ -163,7 +163,8 @@
 
 ### 5 décembre — Quiz Athletik Hub (popup)
 - Objectifs et correspondances validés par Alassane (détente → Vertical Dunk, puissance → EXPLOSE+, sans blessure → Triphasique, bases → Microtraining / SHRED Explose).
-- Le résultat et le lien « Accéder à l'application » (athletikfondation.netlify.app) s'affichent tout de suite ; l'e-mail est facultatif (case « Recevoir des conseils par e-mail »).
-  Plus de mention « 3 jours ». Elite Athlete n'est plus recommandé par le quiz. Formulaire caché `quiz-lead` complété (temps, consentement).
+- Parcours final (instruction Dola/Alassane) : 3 questions → étape e-mail facultative (case « Recevoir des conseils par e-mail », bouton « Passer cette étape »)
+  → page « C'est prêt ! » avec « 🚀 Accéder à mon programme » vers athletikfondation.netlify.app. Aucun nom de programme affiché ; le profil suggéré est
+  seulement enregistré avec le contact. Plus de mention « 3 jours ». Elite Athlete n'est pas suggéré. Formulaire caché `quiz-lead` complété (temps, consentement).
 - Décision de coûts : regrouper les changements, une seule mise en ligne à la fin.
 
