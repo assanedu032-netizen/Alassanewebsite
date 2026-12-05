@@ -161,3 +161,9 @@
   (sans Tally pour l'instant) ; quiz : 4 objectifs (détente / puissance / progresser sans se blesser / bien démarrer), e-mail optionnel
   (« Recevoir des conseils par e-mail »), lien `athletikfondation.netlify.app`. Athletik Master non mentionné. Quiz à développer après fusion de cette PR.
 
+### 5 décembre — Quiz Athletik Hub (popup)
+- Objectifs et correspondances validés par Alassane (détente → Vertical Dunk, puissance → EXPLOSE+, sans blessure → Triphasique, bases → Microtraining / SHRED Explose).
+- Le résultat et le lien « Accéder à l'application » (athletikfondation.netlify.app) s'affichent tout de suite ; l'e-mail est facultatif (case « Recevoir des conseils par e-mail »).
+  Plus de mention « 3 jours ». Elite Athlete n'est plus recommandé par le quiz. Formulaire caché `quiz-lead` complété (temps, consentement).
+- Décision de coûts : regrouper les changements, une seule mise en ligne à la fin.
+

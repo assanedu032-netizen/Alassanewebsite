@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
+import { ATHLETIK_HUB_URL } from '../../config/site';
 
 /*
   Popup Lead Magnet — Quiz Athletik Hub (CLAUDE.md §8)
   Îlot React monté dans le BaseLayout. Apparaît après ~5 s.
-  Le quiz pose quelques questions et recommande 1 des 6 programmes.
+  Le quiz pose 3 questions rapides et recommande un programme. Le lien vers l'application est
+  visible dès le résultat ; l'e-mail est optionnel (case « Recevoir des conseils par e-mail »).
 */
 
 const STORAGE_KEY = 'athletik-quiz-seen';
 const APPEAR_DELAY_MS = 5000;
 
 type ProgramId =
-  | 'elite-athlete'
   | 'vertical-dunk'
   | 'triphasique'
   | 'shred-explose'
@@ -25,29 +26,23 @@ interface Program {
 }
 
 const PROGRAMS: Record<ProgramId, Program> = {
-  'elite-athlete': {
-    id: 'elite-athlete',
-    name: 'Elite Athlete',
-    tagline: 'Athlètes confirmés qui veulent aller chercher leurs limites',
-    why: "Tu as déjà des bases solides : ce programme te pousse vers ton plafond athlétique.",
-  },
   'vertical-dunk': {
     id: 'vertical-dunk',
     name: 'Vertical Dunk',
     tagline: "Un seul objectif : t'amener à dunker",
-    why: "Ton objectif est clair : dunker. Tout est orienté vers ce résultat.",
+    why: 'Tu veux gagner en détente et en hauteur de saut : tout est orienté vers ce résultat.',
   },
   triphasique: {
     id: 'triphasique',
     name: 'Triphasique',
     tagline: '3 phases progressives, détente complète et durable',
-    why: 'Tu veux une progression structurée et durable, sans brûler les étapes.',
+    why: 'Tu veux progresser sans te blesser : une progression structurée, sans brûler les étapes.',
   },
   'shred-explose': {
     id: 'shred-explose',
     name: 'SHRED Explose',
     tagline: 'La fondation explosive pour bien démarrer',
-    why: "Tu démarres : on construit d'abord une fondation explosive saine et solide.",
+    why: "Tu veux construire des bases solides : on pose d'abord une fondation explosive saine.",
   },
   microtraining: {
     id: 'microtraining',
@@ -59,7 +54,7 @@ const PROGRAMS: Record<ProgramId, Program> = {
     id: 'explose-plus',
     name: 'EXPLOSE+',
     tagline: 'Puissance maximale pour athlètes avancés',
-    why: 'Tu es avancé et tu veux pousser ta puissance maximale au niveau supérieur.',
+    why: 'Tu veux gagner en puissance et en explosivité : ce programme pousse ta puissance au maximum.',
   },
 };
 
@@ -88,10 +83,10 @@ const QUESTIONS: Question[] = [
     id: 'objectif',
     question: 'Ton objectif principal ?',
     options: [
-      { label: 'Dunker', value: 'dunk' },
-      { label: 'Gagner une détente durable', value: 'durable' },
-      { label: 'Puissance / explosivité max', value: 'puissance' },
-      { label: 'Bien démarrer sans me blesser', value: 'demarrer' },
+      { label: 'Je veux gagner en détente et en hauteur de saut', value: 'detente' },
+      { label: 'Je veux gagner en puissance et en explosivité', value: 'puissance' },
+      { label: 'Je veux progresser sans me blesser', value: 'prudence' },
+      { label: 'Je débute / Je veux construire des bases solides', value: 'bases' },
     ],
   },
   {
@@ -106,30 +101,17 @@ const QUESTIONS: Question[] = [
 
 type Answers = Partial<Record<Question['id'], string>>;
 
-// TODO: affiner la logique de reco (scoring pondéré, NPI, etc.)
-// Mapping simple réponses → programme, dans l'esprit des 6 programmes (CLAUDE.md §6).
+// Réponses → programme (correspondances validées par Alassane, CLAUDE.md §6).
+// Le niveau et le temps sont enregistrés avec le lead ; le temps départage seulement les débutants.
 function recommend(answers: Answers): ProgramId {
-  const { niveau, objectif, temps } = answers;
+  const { objectif, temps } = answers;
 
-  // Le manque de temps prime : Microtraining.
-  if (temps === 'peu') return 'microtraining';
+  if (objectif === 'detente') return 'vertical-dunk';
+  if (objectif === 'puissance') return 'explose-plus';
+  if (objectif === 'prudence') return 'triphasique';
 
-  // Objectif dunk explicite.
-  if (objectif === 'dunk') return 'vertical-dunk';
-
-  // Débutant ou volonté de bien démarrer.
-  if (niveau === 'debutant' || objectif === 'demarrer') return 'shred-explose';
-
-  // Recherche de puissance maximale chez un athlète avancé.
-  if (objectif === 'puissance') {
-    return niveau === 'confirme' ? 'explose-plus' : 'triphasique';
-  }
-
-  // Confirmé sans objectif spécifique → Elite Athlete.
-  if (niveau === 'confirme') return 'elite-athlete';
-
-  // Par défaut : progression complète et durable.
-  return 'triphasique';
+  // Débutant / bases solides : Microtraining si peu de temps, sinon SHRED Explose.
+  return temps === 'peu' ? 'microtraining' : 'shred-explose';
 }
 
 export default function QuizPopup() {
@@ -137,9 +119,9 @@ export default function QuizPopup() {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [result, setResult] = useState<ProgramId | null>(null);
-  // Programme calculé, en attente de l'email avant révélation (lead magnet).
-  const [pendingResult, setPendingResult] = useState<ProgramId | null>(null);
   const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [sent, setSent] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -179,21 +161,24 @@ export default function QuizPopup() {
     if (step < QUESTIONS.length - 1) {
       setStep(step + 1);
     } else {
-      // Dernière question : on calcule le programme mais on demande l'email avant.
-      setPendingResult(recommend(next));
+      // Dernière question : le résultat et le lien de l'application s'affichent tout de suite.
+      setResult(recommend(next));
     }
   }
 
-  // Capture du lead via Netlify Forms (fire-and-forget), puis on révèle le programme.
+  // E-mail facultatif : envoyé seulement si la case « Recevoir des conseils par e-mail » est cochée.
+  // Capture via Netlify Forms (fire-and-forget) ; l'accès à l'application ne dépend jamais de cet envoi.
   function submitEmail() {
-    if (!pendingResult) return;
+    if (!result || !consent) return;
     try {
       const body = new URLSearchParams({
         'form-name': 'quiz-lead',
         email,
-        programme: PROGRAMS[pendingResult].name,
+        programme: PROGRAMS[result].name,
         objectif: answers.objectif ?? '',
         niveau: answers.niveau ?? '',
+        temps: answers.temps ?? '',
+        consentement: 'conseils par e-mail',
       });
       void fetch('/', {
         method: 'POST',
@@ -203,15 +188,16 @@ export default function QuizPopup() {
     } catch {
       /* on ne bloque jamais l'affichage du résultat */
     }
-    setResult(pendingResult);
+    setSent(true);
   }
 
   function restart() {
     setStep(0);
     setAnswers({});
     setResult(null);
-    setPendingResult(null);
     setEmail('');
+    setConsent(false);
+    setSent(false);
   }
 
   // Fermeture clavier (Échap)
@@ -227,8 +213,8 @@ export default function QuizPopup() {
   if (!open) return null;
 
   const program = result ? PROGRAMS[result] : null;
-  const progress = result ? 100 : pendingResult ? 92 : (step / QUESTIONS.length) * 100;
-  const emailValid = /.+@.+\..+/.test(email);
+  const progress = result ? 100 : (step / QUESTIONS.length) * 100;
+  const emailValid = /.+@.+\..+/.test(email) && consent;
 
   return (
     <div
@@ -276,63 +262,15 @@ export default function QuizPopup() {
 
         {/* Corps */}
         <div className="px-6 py-6">
-          {!result && !pendingResult && step === 0 && (
+          {!result && step === 0 && (
             <p className="mb-5 text-sm leading-relaxed text-navy/70">
               Tu veux améliorer ta détente, ton explosivité ou ton niveau athlétique,
               mais tu ne sais pas par où commencer ? Réponds à 3 questions rapides. À la
-              fin, tu testes gratuitement ton programme pendant{' '}
-              <strong className="text-navy">3 jours</strong>.
+              fin, tu as <strong className="text-navy">directement accès à l'application</strong>.
             </p>
           )}
 
-          {/* Étape email — capture du prospect avant de révéler le programme. */}
-          {!result && pendingResult && (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                submitEmail();
-              }}
-              className="text-center"
-            >
-              <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 ring-1 ring-gold/40">
-                <svg className="h-6 w-6 text-gold-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-              </div>
-              <h3 className="text-lg font-bold text-navy" style={{ fontFamily: 'var(--font-heading)' }}>
-                Ton programme est prêt.
-              </h3>
-              <p className="mx-auto mt-2 max-w-sm text-sm text-navy/70">
-                Laisse ton email pour découvrir ton programme et recevoir ton accès à
-                <strong className="text-navy"> 3 jours gratuits</strong> + mes conseils détente verticale.
-              </p>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="ton@email.com"
-                className="mt-4 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
-              />
-              <button
-                type="submit"
-                disabled={!emailValid}
-                className="btn-gold mt-3 w-full disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Voir mon programme →
-              </button>
-              <button
-                type="button"
-                onClick={() => setResult(pendingResult)}
-                className="-mb-3.5 -mt-0.5 block w-full py-3.5 text-xs text-navy/70 transition-colors hover:text-navy"
-              >
-                Voir sans laisser d'email
-              </button>
-              <p className="mt-2 text-[11px] text-navy/70">Pas de spam. Désinscription en un clic.</p>
-            </form>
-          )}
-
-          {!result && !pendingResult && (
+          {!result && (
             <div>
               <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-gold-ink">
                 Question {step + 1} / {QUESTIONS.length}
@@ -387,9 +325,59 @@ export default function QuizPopup() {
               <p className="mt-4 rounded-xl bg-cream px-4 py-3 text-sm text-navy/75">
                 {program.why}
               </p>
-              <a href="/livre" className="btn-gold mt-6 w-full">
-                Tester 3 jours gratuitement
+              <a
+                href={ATHLETIK_HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gold btn-cta mt-6"
+              >
+                Accéder à l'application
               </a>
+              <p className="mt-2 text-xs text-navy/70">Accès gratuit, sans inscription obligatoire.</p>
+
+              {/* E-mail facultatif */}
+              {sent ? (
+                <p className="mt-5 rounded-xl bg-cream px-4 py-3 text-sm font-medium text-navy" role="status">
+                  Merci, c'est noté. À bientôt dans ta boîte mail.
+                </p>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    submitEmail();
+                  }}
+                  className="mt-5 border-t border-navy/10 pt-5 text-left"
+                >
+                  <label htmlFor="quiz-email" className="text-sm font-semibold text-navy">
+                    Ton e-mail (facultatif)
+                  </label>
+                  <input
+                    id="quiz-email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="ton@email.com"
+                    autoComplete="email"
+                    className="mt-2 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
+                  />
+                  <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-navy/80">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="h-5 w-5 flex-none accent-[#1b2a4a]"
+                    />
+                    <span>Recevoir des conseils par e-mail</span>
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={!emailValid}
+                    className="btn-outline !border-navy !text-navy hover:!bg-navy hover:!text-cream mt-3 w-full disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:!bg-transparent disabled:hover:!text-navy"
+                  >
+                    Recevoir les conseils
+                  </button>
+                </form>
+              )}
               <button
                 type="button"
                 onClick={restart}
@@ -400,7 +388,7 @@ export default function QuizPopup() {
             </div>
           )}
 
-          {!result && !pendingResult && (
+          {!result && (
             <button
               type="button"
               onClick={dismiss}
