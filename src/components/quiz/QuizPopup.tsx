@@ -203,7 +203,7 @@ export default function QuizPopup() {
       {/* Carte */}
       <div className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl">
         {/* En-tête navy */}
-        <div className="relative bg-navy px-6 pb-5 pt-6 text-white">
+        <div className="relative bg-navy px-6 pb-7 pt-8 text-center text-white">
           <button
             type="button"
             onClick={dismiss}
@@ -214,14 +214,18 @@ export default function QuizPopup() {
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
             </svg>
           </button>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">
             Athletik Hub
           </p>
-          <h2 id="quiz-title" className="pr-8 font-serif text-xl font-bold" style={{ fontFamily: 'var(--font-heading)' }}>
-            {done ? 'C’est prêt !' : 'Quel programme est vraiment fait pour toi ?'}
+          <h2
+            id="quiz-title"
+            className="mx-auto max-w-md text-balance px-4 text-3xl font-black leading-[1.08] sm:text-4xl"
+            style={{ fontFamily: 'var(--font-heading)' }}
+          >
+            {done ? 'C’est prêt.' : 'Quel programme est vraiment fait pour toi ?'}
           </h2>
           {/* Barre de progression */}
-          <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+          <div className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
             <div
               className="h-full rounded-full bg-gold transition-all duration-300"
               style={{ width: `${progress}%` }}
@@ -233,9 +237,10 @@ export default function QuizPopup() {
         <div className="px-6 py-6">
           {!result && step === 0 && (
             <p className="mb-5 text-sm leading-relaxed text-navy/70">
-              Tu veux améliorer ta détente, ton explosivité ou ton niveau athlétique,
-              mais tu ne sais pas par où commencer ? Réponds à 3 questions rapides. À la
-              fin, tu as <strong className="text-navy">directement accès à l'application</strong>.
+              Tu passes ton temps à chercher le bon programme… sans être sûr de faire le bon choix ?
+              Réponds à 3 questions rapides. Découvre ce qui correspond vraiment à tes objectifs. Et
+              retrouve toute ta progression dans Athletik Hub — ton compagnon de progression, toujours
+              avec toi.
             </p>
           )}
 
@@ -306,6 +311,7 @@ export default function QuizPopup() {
                 autoComplete="email"
                 className="mt-4 w-full rounded-full border border-navy/15 px-5 py-3 text-navy placeholder:text-navy/70 focus:border-gold focus:outline-none"
               />
+              <p className="mt-2 text-xs text-navy/70">Votre email reste privé et ne sera jamais partagé.</p>
               <label className="mt-3 flex min-h-11 cursor-pointer items-center justify-center gap-3 text-sm text-navy/80">
                 <input
                   type="checkbox"
@@ -315,6 +321,9 @@ export default function QuizPopup() {
                 />
                 <span>Recevoir des conseils par e-mail</span>
               </label>
+              <p className="text-xs leading-relaxed text-navy/70">
+                J'accepte de recevoir des conseils par email. Je peux me désinscrire à tout moment.
+              </p>
               <button
                 type="submit"
                 disabled={!emailValid}
@@ -341,10 +350,11 @@ export default function QuizPopup() {
                 </svg>
               </div>
               <h3 className="text-2xl font-bold text-navy" style={{ fontFamily: 'var(--font-heading)' }}>
-                C’est prêt !
+                Bienvenue sur la bonne voie.
               </h3>
               <p className="mt-3 text-base leading-relaxed text-navy/75">
-                Découvre ton programme personnalisé dans l’application.
+                Ton analyse est prête pour toi. Ouvre Athletik Hub et commence à progresser dès
+                aujourd'hui.
               </p>
               <a
                 href={ATHLETIK_HUB_URL}
@@ -352,9 +362,11 @@ export default function QuizPopup() {
                 rel="noopener noreferrer"
                 className="btn-gold btn-cta mt-6"
               >
-                <span aria-hidden="true">🚀</span> Accéder à mon programme
+                <span aria-hidden="true">🚀</span> Découvrir mon programme
               </a>
-              <p className="mt-2 text-xs text-navy/70">Accès gratuit.</p>
+              <p className="mt-3 text-sm text-navy/70">
+                Ton programme, tes séances, tes progrès — tout au même endroit.
+              </p>
               <button
                 type="button"
                 onClick={restart}
