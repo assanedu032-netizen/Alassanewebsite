@@ -168,3 +168,10 @@
   seulement enregistré avec le contact. Plus de mention « 3 jours ». Elite Athlete n'est pas suggéré. Formulaire caché `quiz-lead` complété (temps, consentement).
 - Décision de coûts : regrouper les changements, une seule mise en ligne à la fin.
 
+### 6 décembre — Quiz : titre et textes (lot en aperçu)
+- Titre du popup agrandi et centré ; nouvelle introduction ; mentions de confidentialité et de désinscription dans l'étape e-mail ; nouvelle page de fin
+  (« Bienvenue sur la bonne voie », bouton « 🚀 Découvrir mon programme »). Formulaire e-mail inchangé (Tally plus tard).
+- La PR #20 étant déjà fusionnée, ces changements passent par une nouvelle PR vers la branche de production, en aperçu, sans fusion avant validation.
+- En pause (consigne Dola) : copywriting des autres pages, blog, branche Netlify (on garde `K52VA`), Tally, liens stores, Systeme.io, mentions légales.
+  Prochain lot : `/bilan` (« Accès gratuit à l'application »).
+

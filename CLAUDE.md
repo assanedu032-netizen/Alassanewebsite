@@ -155,14 +155,17 @@ visiteur puis l'envoie vers l'application pour son programme complet : **aucun n
 affiché** dans le popup. L'e-mail est facultatif.
 
 - **Titre :** Quel programme est vraiment fait pour toi ?
-- **Corps :** Tu veux améliorer ta détente, ton explosivité ou ton niveau athlétique, mais tu ne sais pas
-  par où commencer ? Réponds à 3 questions rapides. À la fin, tu as directement accès à l'application.
+- **Corps :** Tu passes ton temps à chercher le bon programme… sans être sûr de faire le bon choix ? Réponds à
+  3 questions rapides. Découvre ce qui correspond vraiment à tes objectifs. Et retrouve toute ta progression
+  dans Athletik Hub — ton compagnon de progression, toujours avec toi.
 - **Questions :** niveau · objectif (4 choix) · temps disponible.
 - **Étape e-mail (facultative) :** « Une dernière chose » — e-mail + case « Recevoir des conseils par
-  e-mail » (obligatoire pour envoyer) ; bouton « Passer cette étape ». Envoi vers le formulaire Netlify
-  `quiz-lead` (à brancher plus tard sur Systeme.io).
-- **Page de fin :** « C'est prêt ! Découvre ton programme personnalisé dans l'application. » + bouton
-  « 🚀 Accéder à mon programme » (`ATHLETIK_HUB_URL`, nouvel onglet).
+  e-mail » (obligatoire pour envoyer) ; mentions « Votre email reste privé et ne sera jamais partagé. » et
+  « J'accepte de recevoir des conseils par email. Je peux me désinscrire à tout moment. » ; bouton « Passer
+  cette étape ». Envoi vers le formulaire Netlify `quiz-lead` (à remplacer plus tard par Tally / Systeme.io).
+- **Page de fin :** « C'est prêt. Bienvenue sur la bonne voie. Ton analyse est prête pour toi. Ouvre Athletik
+  Hub et commence à progresser dès aujourd'hui. » + bouton « 🚀 Découvrir mon programme »
+  (`ATHLETIK_HUB_URL`, nouvel onglet) + « Ton programme, tes séances, tes progrès — tout au même endroit. »
 - **Profil enregistré avec le contact (jamais affiché) — validé par Alassane, 5 décembre 2026 :** détente et
   hauteur de saut → Vertical Dunk ; puissance et explosivité → EXPLOSE+ ; progresser sans me blesser →
   Triphasique ; je débute / bases solides → Microtraining (peu de temps) ou SHRED Explose. Elite Athlete
